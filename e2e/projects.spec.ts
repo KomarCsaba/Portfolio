@@ -9,7 +9,7 @@ test.describe("projektlista", () => {
     const list = page.locator("main ul").last();
     await expect(page.getByRole("status")).toHaveText("3 projekt");
     await expect(list.getByRole("heading", { level: 2 })).toHaveText(["StockFlow", "LogScope", "Műszakiworld"]);
-    await expect(list.getByText("Kiemelt")).toHaveCount(2);
+    await expect(list.getByText("Kiemelt")).toHaveCount(3);
   });
 
   test("keresés projektnév alapján", async ({ page }) => {
@@ -31,7 +31,7 @@ test.describe("projektlista", () => {
     await category.getByRole("button", { name: "Mind" }).click();
 
     await page.getByRole("group", { name: "Technológia" }).getByRole("button", { name: "PostgreSQL" }).click();
-    await expect(page.getByRole("heading", { level: 2 })).toHaveText(["StockFlow"]);
+    await expect(page.getByRole("heading", { level: 2 })).toHaveText(["StockFlow", "Műszakiworld"]);
 
     await page.getByRole("button", { name: "Szűrők törlése" }).click();
     await page.getByRole("group", { name: "Állapot" }).getByRole("button", { name: "Fejlesztés alatt" }).click();
@@ -74,12 +74,24 @@ test.describe("esettanulmányok", () => {
   });
 
   test("a hiányzó szakaszok automatikusan kimaradnak", async ({ page }) => {
-    await page.goto("/hu/projects/muszakiworld");
-    await expect(page.getByText("A projekt fejlesztés alatt áll.")).toBeVisible();
-    for (const heading of ["Architektúra", "Képernyőképek", "Teljesítménymérés", "Főbb funkciók"]) {
+    // A LogScope-nak nincs adatbázis-, képernyőkép- és hozzájárulás-szakasza.
+    await page.goto("/hu/projects/logscope");
+    for (const heading of ["Adatbázis-tervezés", "Képernyőképek", "Hozzájárulások"]) {
       await expect(page.getByRole("heading", { level: 2, name: heading })).toHaveCount(0);
     }
-    await expect(page.getByRole("main").getByRole("link", { name: /GitHub/ })).toHaveCount(0);
+    await expect(page.getByText("A projekt fejlesztés alatt áll.")).toHaveCount(0);
+  });
+
+  test("a fejlesztés alatti projekt jelölve, a hozzájárulások fejlesztőnként", async ({ page }) => {
+    await page.goto("/hu/projects/muszakiworld");
+    await expect(page.getByText("A projekt fejlesztés alatt áll.")).toBeVisible();
+    const contributions = page.getByRole("region", { name: "Hozzájárulások" });
+    await expect(contributions.getByRole("link", { name: "Boldi Milán" })).toBeVisible();
+    await expect(contributions.getByRole("link", { name: "Komar Csaba" })).toBeVisible();
+    await expect(page.getByRole("main").getByRole("link", { name: /Forráskód a GitHubon/ }).first()).toHaveAttribute(
+      "href",
+      "https://github.com/Herrmylan/webshop",
+    );
   });
 });
 
@@ -108,16 +120,24 @@ test.describe("fejlesztői profilok", () => {
   test("a projektek a hozzájárulások alapján kerülnek a profilokra", async ({ page }) => {
     await page.goto("/hu/developers/csaba");
     const projects = page.getByRole("region", { name: "Projektek" });
-    await expect(projects.getByRole("link")).toHaveCount(2);
+    await expect(projects.getByRole("link")).toHaveCount(3);
     await expect(projects.getByText("StockFlow")).toBeVisible();
-    await expect(projects.getByText("Műszakiworld")).toHaveCount(0);
+
+    // Milánnál csak az a projekt jelenik meg, amelyen dolgozott.
+    await page.goto("/hu/developers/milan");
+    const milanProjects = page.getByRole("region", { name: "Projektek" });
+    await expect(milanProjects.getByRole("link")).toHaveCount(1);
+    await expect(milanProjects.getByText("Műszakiworld", { exact: true })).toBeVisible();
+    await expect(milanProjects.getByText("Szerep: Backend-fejlesztő")).toBeVisible();
   });
 
-  test("a kitöltetlen profil nem mutat üres mezőket", async ({ page }) => {
+  test("a kitöltetlen mezők nem jelennek meg a profilon", async ({ page }) => {
     await page.goto("/hu/developers/milan");
-    await expect(page.getByText("A profil részletei hamarosan felkerülnek.")).toBeVisible();
-    for (const heading of ["Tanulmányok", "Szakmai tapasztalat", "Technológiák"]) {
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Boldi Milán");
+    await expect(page.getByRole("heading", { name: "Technológiák" })).toBeVisible();
+    for (const heading of ["Tanulmányok", "Szakmai tapasztalat", "Szakmai érdeklődés"]) {
       await expect(page.getByRole("heading", { name: heading })).toHaveCount(0);
     }
+    await expect(page.getByText("A profil részletei hamarosan felkerülnek.")).toHaveCount(0);
   });
 });

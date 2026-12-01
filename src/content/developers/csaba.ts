@@ -15,8 +15,8 @@ const csaba: Developer = {
   firstName: "Csaba",
   headline: { hu: "Szoftverfejlesztő", en: "Software developer" },
   summary: {
-    hu: "A StockFlow és a LogScope fejlesztője. Publikus projektjeiben Perl backendekkel, PostgreSQL- és SQLite-adatbázisokkal, valamint Next.js-alapú felületekkel dolgozik.",
-    en: "Developer of StockFlow and LogScope. His public projects combine Perl backends, PostgreSQL and SQLite databases, and Next.js user interfaces.",
+    hu: "A StockFlow és a LogScope fejlesztője, a Műszakiworld webáruház frontendjének készítője. Perl backendekkel, PostgreSQL- és SQLite-adatbázisokkal, valamint Next.js-alapú felületekkel dolgozik.",
+    en: "Developer of StockFlow and LogScope, and of the Műszakiworld storefront. He works with Perl backends, PostgreSQL and SQLite databases, and Next.js user interfaces.",
   },
   bio: null,
   interests: { hu: [], en: [] },
