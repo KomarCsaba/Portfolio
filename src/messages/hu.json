@@ -1,0 +1,203 @@
+{
+  "meta": {
+    "homeTitle": "Két fejlesztő, közös ambíció",
+    "homeDescription": "Csaba és Milán közös fejlesztői portfóliója: backend rendszerek, vállalati alkalmazások és modern webes megoldások, valós forráskóddal és esettanulmányokkal.",
+    "projectsTitle": "Projektek",
+    "projectsDescription": "Az összes projekt technológia, kategória, fejlesztő és állapot szerint szűrhetően, részletes esettanulmányokkal.",
+    "developersTitle": "Fejlesztők",
+    "developersDescription": "Csaba és Milán bemutatkozása, technológiái és projektjei.",
+    "contactTitle": "Kapcsolat",
+    "contactDescription": "Álláslehetőségek, üzleti együttműködések és szoftverfejlesztési projektek – így érhetsz el minket.",
+    "notFoundTitle": "Az oldal nem található"
+  },
+  "nav": {
+    "primary": "Fő navigáció",
+    "home": "Kezdőlap",
+    "projects": "Projektek",
+    "developers": "Fejlesztők",
+    "about": "Rólunk",
+    "contact": "Kapcsolat",
+    "openMenu": "Menü megnyitása",
+    "closeMenu": "Menü bezárása",
+    "language": "Nyelv",
+    "switchTo": "Váltás angol nyelvre",
+    "skip": "Ugrás a tartalomhoz"
+  },
+  "hero": {
+    "eyebrow": "Szoftverfejlesztés",
+    "titleLine1": "Két fejlesztő.",
+    "titleLine2": "Közös ambíció.",
+    "lead": "Megbízható szoftvereket tervezünk és fejlesztünk, a backend rendszerektől és vállalati alkalmazásoktól a modern webes megoldásokig.",
+    "primaryCta": "Projektek megtekintése",
+    "secondaryCta": "Ismerj meg minket",
+    "indexLabel": "Projektindex"
+  },
+  "featured": {
+    "eyebrow": "Kiemelt munkák",
+    "title": "Projektek, amelyeket végiggondoltunk",
+    "lead": "Esettanulmányok a megoldott problémáról, az architektúráról és a mögötte álló döntésekről, a forráskódra hivatkozva.",
+    "viewCase": "Esettanulmány",
+    "allProjects": "Összes projekt",
+    "builtBy": "Fejlesztő",
+    "inProgress": "Fejlesztés alatt"
+  },
+  "status": {
+    "completed": "Elkészült",
+    "maintained": "Karbantartott",
+    "in-development": "Fejlesztés alatt",
+    "archived": "Archivált"
+  },
+  "category": {
+    "full-stack": "Full-stack",
+    "backend": "Backend",
+    "frontend": "Frontend",
+    "cli": "CLI-eszköz",
+    "business": "Üzleti alkalmazás",
+    "e-commerce": "E-commerce",
+    "automation": "Automatizálás",
+    "data-processing": "Adatfeldolgozás",
+    "infrastructure": "Infrastruktúra"
+  },
+  "principles": {
+    "eyebrow": "Rólunk · Mérnöki szemlélet",
+    "title": "Amit a kódban is számon kérünk",
+    "lead": "Nem általános ígéretek: minden alapelv mellett ott a konkrét megoldás, ahol a projektjeinkben megjelenik.",
+    "evidence": "Ahol megjelenik"
+  },
+  "developersSection": {
+    "eyebrow": "A csapat",
+    "title": "Csaba és Milán",
+    "lead": "Két fejlesztő, akik közösen és önállóan is építenek. A profiloldalak álláspályázathoz önállóan is használhatók.",
+    "viewProfile": "Profil",
+    "projectsCount": "{count, plural, =0 {Projektek hamarosan} one {# projekt} other {# projekt}}"
+  },
+  "links": {
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "email": "E-mail",
+    "resume": "Önéletrajz",
+    "resumeLang": "Önéletrajz ({lang})",
+    "external": "(új lapon nyílik meg)"
+  },
+  "contactCta": {
+    "eyebrow": "Kapcsolat",
+    "title": "Dolgozzunk együtt.",
+    "lead": "Nyitottak vagyunk álláslehetőségekre, üzleti együttműködésekre és szoftverfejlesztési projektekre.",
+    "cta": "Kapcsolatfelvétel"
+  },
+  "contactPage": {
+    "eyebrow": "Kapcsolat",
+    "title": "Írj nekünk.",
+    "lead": "Ha egy pozícióhoz, egy együttműködéshez vagy egy konkrét projekthez keresel fejlesztőt, keress minket közvetlenül.",
+    "topicsTitle": "Miben segíthetünk",
+    "topics": {
+      "jobs": {
+        "title": "Álláslehetőségek",
+        "body": "Teljes munkaidős vagy projektalapú fejlesztői pozíciók. A profiloldalakon egyenként is megtalálod az elérhetőségeinket."
+      },
+      "business": {
+        "title": "Üzleti együttműködés",
+        "body": "Belső rendszerek, készlet- és rendeléskezelés, adatfeldolgozás és ezekhez kapcsolódó webes felületek."
+      },
+      "projects": {
+        "title": "Szoftverfejlesztési projektek",
+        "body": "Új rendszer tervezése és fejlesztése, vagy egy meglévő továbbvitele. Írd meg röviden a célt és a jelenlegi helyzetet."
+      }
+    },
+    "reachTitle": "Elérhetőségek",
+    "sharedEmail": "Közös e-mail-cím",
+    "reachDeveloper": "{name} elérhetőségei",
+    "profile": "Profil megtekintése"
+  },
+  "projectsPage": {
+    "eyebrow": "Portfólió",
+    "title": "Projektek",
+    "lead": "Teljes projektlista esettanulmányokkal. Szűrj technológia, kategória, fejlesztő vagy állapot szerint.",
+    "searchLabel": "Keresés projektnév alapján",
+    "searchPlaceholder": "Keresés név alapján…",
+    "filters": "Szűrők",
+    "category": "Kategória",
+    "technology": "Technológia",
+    "developer": "Fejlesztő",
+    "status": "Állapot",
+    "all": "Mind",
+    "clear": "Szűrők törlése",
+    "results": "{count, plural, =0 {Nincs találat} one {# projekt} other {# projekt}}",
+    "empty": "Nincs a feltételeknek megfelelő projekt.",
+    "featured": "Kiemelt",
+    "noScreenshot": "Képernyőkép hamarosan"
+  },
+  "caseStudy": {
+    "back": "Összes projekt",
+    "overview": "Áttekintés",
+    "status": "Állapot",
+    "category": "Kategória",
+    "developers": "Fejlesztők",
+    "updated": "Frissítve",
+    "repository": "Forráskód",
+    "viewSource": "Forráskód a GitHubon",
+    "liveDemo": "Élő demó",
+    "problem": "A probléma",
+    "solution": "A megoldás",
+    "problemAndSolution": "Probléma és megoldás",
+    "features": "Főbb funkciók",
+    "stack": "Technológiai stack",
+    "architecture": "Architektúra",
+    "diagramTitle": "{project} architektúrája",
+    "database": "Adatbázis-tervezés",
+    "tables": "Kulcstáblák",
+    "constraints": "Az adatbázis által őrzött szabályok",
+    "challenges": "Mérnöki kihívások",
+    "challengeProblem": "Kihívás",
+    "challengeSolution": "Megoldás",
+    "testing": "Tesztelés és minőségbiztosítás",
+    "metrics": "Teljesítménymérés",
+    "metricsSource": "Forrás: {source}",
+    "terminal": "Kimenet",
+    "gallery": "Képernyőképek",
+    "contributors": "Hozzájárulások",
+    "related": "Kapcsolódó projektek",
+    "inDevelopmentNote": "A projekt fejlesztés alatt áll. Az esettanulmány a nyilvánosan bemutatható eredmények elkészültével bővül.",
+    "toc": "Tartalom"
+  },
+  "gallery": {
+    "open": "Kép megnyitása nagyban: {title}",
+    "close": "Bezárás",
+    "next": "Következő kép",
+    "previous": "Előző kép",
+    "position": "{current} / {total}",
+    "dialogLabel": "Képernyőkép-galéria"
+  },
+  "profile": {
+    "back": "Fejlesztők",
+    "about": "Bemutatkozás",
+    "interests": "Szakmai érdeklődés",
+    "languages": "Programozási nyelvek",
+    "frameworks": "Frameworkök",
+    "tools": "Eszközök és adatbázisok",
+    "skills": "Technológiák",
+    "education": "Tanulmányok",
+    "experience": "Szakmai tapasztalat",
+    "projects": "Projektek",
+    "role": "Szerep",
+    "contact": "Kapcsolat",
+    "inProgress": "A profil részletei hamarosan felkerülnek. Addig a közös projekteken és a kapcsolat oldalon keresztül érhetsz el."
+  },
+  "developersPage": {
+    "eyebrow": "A csapat",
+    "title": "Fejlesztők",
+    "lead": "Csaba és Milán közösen és önállóan is fejlesztenek. Az egyéni profilok tartalmazzák a technológiákat, a projekteket és az elérhetőségeket."
+  },
+  "footer": {
+    "tagline": "Két fejlesztő közös portfóliója.",
+    "navigation": "Navigáció",
+    "elsewhere": "Máshol",
+    "rights": "© {year} {name}"
+  },
+  "notFound": {
+    "eyebrow": "404",
+    "title": "Ez az oldal nem létezik.",
+    "body": "Lehet, hogy a link elavult, vagy elírás történt a címben.",
+    "home": "Vissza a kezdőlapra"
+  }
+}

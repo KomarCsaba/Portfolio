@@ -1,0 +1,203 @@
+{
+  "meta": {
+    "homeTitle": "Two developers, one shared ambition",
+    "homeDescription": "The joint developer portfolio of Csaba and Milán: backend systems, business applications and modern web experiences, with real source code and case studies.",
+    "projectsTitle": "Projects",
+    "projectsDescription": "Every project, filterable by technology, category, developer and status, with detailed case studies.",
+    "developersTitle": "Developers",
+    "developersDescription": "Meet Csaba and Milán: their technologies and projects.",
+    "contactTitle": "Contact",
+    "contactDescription": "Job opportunities, business partnerships and software projects – here is how to reach us.",
+    "notFoundTitle": "Page not found"
+  },
+  "nav": {
+    "primary": "Main navigation",
+    "home": "Home",
+    "projects": "Projects",
+    "developers": "Developers",
+    "about": "About",
+    "contact": "Contact",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language",
+    "switchTo": "Switch to Hungarian",
+    "skip": "Skip to content"
+  },
+  "hero": {
+    "eyebrow": "Software development",
+    "titleLine1": "Two developers.",
+    "titleLine2": "One shared ambition.",
+    "lead": "We design and build reliable software, from backend systems and business applications to modern digital experiences.",
+    "primaryCta": "View projects",
+    "secondaryCta": "Meet the team",
+    "indexLabel": "Project index"
+  },
+  "featured": {
+    "eyebrow": "Selected work",
+    "title": "Projects we thought through",
+    "lead": "Case studies on the problem, the architecture and the decisions behind each project, with references to the source code.",
+    "viewCase": "Case study",
+    "allProjects": "All projects",
+    "builtBy": "Built by",
+    "inProgress": "In development"
+  },
+  "status": {
+    "completed": "Completed",
+    "maintained": "Maintained",
+    "in-development": "In development",
+    "archived": "Archived"
+  },
+  "category": {
+    "full-stack": "Full-stack",
+    "backend": "Backend",
+    "frontend": "Frontend",
+    "cli": "CLI tool",
+    "business": "Business application",
+    "e-commerce": "E-commerce",
+    "automation": "Automation",
+    "data-processing": "Data processing",
+    "infrastructure": "Infrastructure"
+  },
+  "principles": {
+    "eyebrow": "About · Engineering approach",
+    "title": "What we hold the code to",
+    "lead": "Not general promises: each principle is paired with the concrete solution where it shows up in our projects.",
+    "evidence": "Where it shows"
+  },
+  "developersSection": {
+    "eyebrow": "The team",
+    "title": "Csaba and Milán",
+    "lead": "Two developers who build together and on their own. Each profile page works as a standalone page for job applications.",
+    "viewProfile": "Profile",
+    "projectsCount": "{count, plural, =0 {Projects coming soon} one {# project} other {# projects}}"
+  },
+  "links": {
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "email": "Email",
+    "resume": "Résumé",
+    "resumeLang": "Résumé ({lang})",
+    "external": "(opens in a new tab)"
+  },
+  "contactCta": {
+    "eyebrow": "Contact",
+    "title": "Let’s work together.",
+    "lead": "We are open to job opportunities, business partnerships and software development projects.",
+    "cta": "Get in touch"
+  },
+  "contactPage": {
+    "eyebrow": "Contact",
+    "title": "Get in touch.",
+    "lead": "If you are looking for a developer for a role, a partnership or a specific project, reach out to us directly.",
+    "topicsTitle": "How we can help",
+    "topics": {
+      "jobs": {
+        "title": "Job opportunities",
+        "body": "Full-time or project-based developer roles. Each profile page also lists individual contact details."
+      },
+      "business": {
+        "title": "Business partnerships",
+        "body": "Internal systems, inventory and order management, data processing, and the web interfaces around them."
+      },
+      "projects": {
+        "title": "Software projects",
+        "body": "Designing and building a new system, or taking an existing one further. Briefly describe the goal and where things stand today."
+      }
+    },
+    "reachTitle": "Contact details",
+    "sharedEmail": "Shared email address",
+    "reachDeveloper": "Reach {name}",
+    "profile": "View profile"
+  },
+  "projectsPage": {
+    "eyebrow": "Portfolio",
+    "title": "Projects",
+    "lead": "The full project list with case studies. Filter by technology, category, developer or status.",
+    "searchLabel": "Search by project name",
+    "searchPlaceholder": "Search by name…",
+    "filters": "Filters",
+    "category": "Category",
+    "technology": "Technology",
+    "developer": "Developer",
+    "status": "Status",
+    "all": "All",
+    "clear": "Clear filters",
+    "results": "{count, plural, =0 {No results} one {# project} other {# projects}}",
+    "empty": "No projects match these filters.",
+    "featured": "Featured",
+    "noScreenshot": "Screenshots coming soon"
+  },
+  "caseStudy": {
+    "back": "All projects",
+    "overview": "Overview",
+    "status": "Status",
+    "category": "Category",
+    "developers": "Developers",
+    "updated": "Updated",
+    "repository": "Source",
+    "viewSource": "Source on GitHub",
+    "liveDemo": "Live demo",
+    "problem": "The problem",
+    "solution": "The solution",
+    "problemAndSolution": "Problem and solution",
+    "features": "Key features",
+    "stack": "Technology stack",
+    "architecture": "Architecture",
+    "diagramTitle": "{project} architecture",
+    "database": "Database design",
+    "tables": "Key tables",
+    "constraints": "Rules enforced by the database",
+    "challenges": "Engineering challenges",
+    "challengeProblem": "Challenge",
+    "challengeSolution": "Solution",
+    "testing": "Testing and quality assurance",
+    "metrics": "Performance measurements",
+    "metricsSource": "Source: {source}",
+    "terminal": "Output",
+    "gallery": "Screenshots",
+    "contributors": "Contributions",
+    "related": "Related projects",
+    "inDevelopmentNote": "This project is in development. The case study will grow as publicly shareable results are completed.",
+    "toc": "Contents"
+  },
+  "gallery": {
+    "open": "Open larger image: {title}",
+    "close": "Close",
+    "next": "Next image",
+    "previous": "Previous image",
+    "position": "{current} / {total}",
+    "dialogLabel": "Screenshot gallery"
+  },
+  "profile": {
+    "back": "Developers",
+    "about": "About",
+    "interests": "Professional interests",
+    "languages": "Programming languages",
+    "frameworks": "Frameworks",
+    "tools": "Tools and databases",
+    "skills": "Technologies",
+    "education": "Education",
+    "experience": "Experience",
+    "projects": "Projects",
+    "role": "Role",
+    "contact": "Contact",
+    "inProgress": "Profile details are coming soon. In the meantime, you can reach out through the shared projects and the contact page."
+  },
+  "developersPage": {
+    "eyebrow": "The team",
+    "title": "Developers",
+    "lead": "Csaba and Milán build together and on their own. Individual profiles list technologies, projects and contact details."
+  },
+  "footer": {
+    "tagline": "The joint portfolio of two developers.",
+    "navigation": "Navigation",
+    "elsewhere": "Elsewhere",
+    "rights": "© {year} {name}"
+  },
+  "notFound": {
+    "eyebrow": "404",
+    "title": "This page does not exist.",
+    "body": "The link may be outdated, or there may be a typo in the address.",
+    "home": "Back to home"
+  }
+}
