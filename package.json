@@ -19,6 +19,7 @@
     "build:e2e": "npm run build && npm run build:disabled && npm run build:fixtures"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.85.0",
     "motion": "^14.14.0",
