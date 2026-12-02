@@ -22,10 +22,22 @@ function readableOn(hex: string): string {
   return preferred ?? candidates.reduce((best, c) => (contrast(hex, c) > contrast(hex, best) ? c : best));
 }
 
+// Az oszlopszám a színek számához igazodik, hogy ne maradjon félig üres sor
+// (a Tailwind miatt teljes osztálynevek kellenek).
+const paletteColumns: Record<number, string> = {
+  1: "sm:grid-cols-2 lg:grid-cols-2",
+  2: "sm:grid-cols-2 lg:grid-cols-2",
+  3: "sm:grid-cols-3 lg:grid-cols-3",
+  4: "sm:grid-cols-2 lg:grid-cols-4",
+  5: "sm:grid-cols-3 lg:grid-cols-5",
+  6: "sm:grid-cols-3 lg:grid-cols-6",
+};
+
 /** Színpaletta-bemutató: nagy színmezők névvel, hexkóddal és felhasználási móddal. */
 export function PaletteSwatches({ colors, locale }: { colors: StudioPaletteColor[]; locale: Locale }) {
+  const columns = paletteColumns[colors.length] ?? "sm:grid-cols-3 lg:grid-cols-4";
   return (
-    <ul className="grid grid-cols-2 gap-px bg-line sm:grid-cols-3 lg:grid-cols-5">
+    <ul className={`grid grid-cols-2 gap-px bg-line ${columns}`}>
       {colors.map((color) => (
         <li key={color.hex + color.name.en} className="bg-canvas">
           <div className="flex aspect-[4/5] flex-col justify-end p-4" style={{ backgroundColor: color.hex, color: readableOn(color.hex) }}>

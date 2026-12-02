@@ -12,6 +12,7 @@ const eslintConfig = defineConfig([
     // A tesztváltozatok buildjei (scripts/build-variant.mjs):
     ".next-fixtures/**",
     ".next-disabled/**",
+    ".next-empty/**",
     "playwright-report/**",
     "test-results/**",
     "out/**",

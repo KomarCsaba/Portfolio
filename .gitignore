@@ -17,3 +17,4 @@ src/content/studio/fixtures.generated.ts
 public/studio/__fixtures__/
 .next-fixtures/
 .next-disabled/
+.next-empty/

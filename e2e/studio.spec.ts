@@ -18,15 +18,14 @@ for (const path of studioPages) {
   });
 }
 
-test("a Studio főoldala: fő üzenet, kapcsolat CTA, referenciák nélkül nincs „Munkáink” gomb és üres galéria", async ({ page }) => {
+test("a Studio főoldala: fő üzenet, kapcsolat CTA és a kiemelt NOVAMED Clinic referencia", async ({ page }) => {
   await page.goto("/hu/studio");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Weboldalak, amelyekre emlékeznek.");
-  await expect(page.getByText("csaba+milán / studio — Webdesign és webfejlesztés")).toBeVisible();
   const main = page.getByRole("main");
   await expect(main.getByRole("link", { name: "Beszéljünk a projektjéről" })).toHaveAttribute("href", "/hu/studio/contact");
-  await expect(main.getByRole("link", { name: /^Munkáink/ })).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: "Válogatott munkáink" })).toHaveCount(0);
-  await expect(main.locator("img")).toHaveCount(0);
+  const selected = page.getByRole("region", { name: "Válogatott munkáink" });
+  await expect(selected.getByRole("heading", { level: 3, name: "NOVAMED Clinic" })).toBeVisible();
+  await expect(main.getByRole("link", { name: /^Munkáink/ }).first()).toHaveAttribute("href", "/hu/studio/work");
   await expect(page.getByRole("heading", { name: "Építsük meg a következő weboldalát." })).toBeVisible();
 
   await page.goto("/en/studio");
@@ -34,13 +33,41 @@ test("a Studio főoldala: fő üzenet, kapcsolat CTA, referenciák nélkül ninc
   await expect(page.getByRole("heading", { name: "Let's build your next website." })).toBeVisible();
 });
 
-test("üres referenciakatalógus: kulturált üres állapot kapcsolattal és visszalinkkel", async ({ page }) => {
+test("katalógus: a NOVAMED Clinic referencia a referenciaoldalra visz", async ({ page }) => {
   await page.goto("/hu/studio/work");
-  await expect(page.getByRole("heading", { name: "Válogatott munkáink hamarosan elérhetők." })).toBeVisible();
-  await expect(page.getByRole("main").getByRole("link", { name: "Kapcsolatfelvétel" })).toHaveAttribute("href", "/hu/studio/contact");
-  await expect(page.getByRole("link", { name: "Vissza a Studio főoldalára" })).toHaveAttribute("href", "/hu/studio");
-  await expect(page.getByRole("article")).toHaveCount(0);
-  await expect(page.getByRole("group", { name: "Referenciák szűrése" })).toHaveCount(0);
+  const cards = page.getByRole("main").locator("li:not([hidden]) article");
+  await expect(cards).toHaveCount(1);
+  await page.getByRole("link", { name: /NOVAMED Clinic/ }).first().click();
+  await expect(page).toHaveURL(/\/hu\/studio\/work\/novamed-clinic$/);
+});
+
+test("NOVAMED Clinic referenciaoldal: koncepcióprojekt, ellenőrzött élő link, GitHub, képek betöltődnek", async ({ page }) => {
+  await page.goto("/hu/studio/work/novamed-clinic");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("NOVAMED Clinic");
+  await expect(page.getByRole("definition").filter({ hasText: "Koncepcióprojekt" })).toBeVisible();
+  const live = page.getByRole("link", { name: /Weboldal megnyitása/ });
+  await expect(live).toHaveAttribute("href", "https://novamed-clinic-xi.vercel.app/hu");
+  await expect(live).toHaveAttribute("target", "_blank");
+  await expect(live).toHaveAttribute("rel", /noopener/);
+  await expect(page.getByRole("link", { name: /Forráskód/ })).toHaveAttribute("href", "https://github.com/KomarCsaba/NovamedClinic");
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /\/studio\/projects\/novamed-clinic\/cover\.jpg$/);
+  await expect(page.getByText("#176B87")).toBeVisible();
+
+  // Minden kép ténylegesen betöltődik (nincs törött kép).
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += 600) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 60));
+    }
+  });
+  const images = page.getByRole("main").locator("img");
+  expect(await images.count()).toBeGreaterThan(5);
+  await expect
+    .poll(() => images.evaluateAll((els) => els.filter((el) => !(el as HTMLImageElement).complete || (el as HTMLImageElement).naturalWidth === 0).length))
+    .toBe(0);
+
+  await page.goto("/en/studio/work/novamed-clinic");
+  await expect(page.getByText("Concept project").first()).toBeVisible();
 });
 
 test("Engineering ↔ Studio navigáció mindkét irányban", async ({ page }) => {
@@ -60,13 +87,14 @@ test("Engineering ↔ Studio navigáció mindkét irányban", async ({ page }) =
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Két fejlesztő.");
 });
 
-test("a fejlesztői főoldalon két belépési irány, választóképernyő nélkül", async ({ page }) => {
+test("a fejlesztői főoldalon két belépési irány, választóképernyő nélkül, a kiemelt Studio-munkával", async ({ page }) => {
   await page.goto("/hu");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Két fejlesztő.");
   const paths = page.getByRole("region", { name: "Fejlesztés és webdesign egy csapattól" });
   await expect(paths.getByRole("link", { name: /Fejlesztői projektek/ })).toHaveAttribute("href", "/hu/projects");
-  await expect(paths.getByRole("link", { name: /Web Studio/ })).toHaveAttribute("href", "/hu/studio");
-  await expect(paths.getByText("Válogatott Studio-munkák")).toHaveCount(0);
+  await expect(paths.locator('a[href="/hu/studio"]')).toHaveCount(1);
+  await expect(paths.getByText("Válogatott Studio-munkák")).toBeVisible();
+  await expect(paths.getByRole("link", { name: /NOVAMED Clinic/ })).toHaveAttribute("href", "/hu/studio/work/novamed-clinic");
 });
 
 test("a nyelvváltó megtartja a Studio-oldalt", async ({ page }) => {
@@ -77,13 +105,16 @@ test("a nyelvváltó megtartja a Studio-oldalt", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Services");
 });
 
-test("szolgáltatási oldal: hat szolgáltatás, igények és funkciók, referencia nélkül nincs referenciablokk, nincs ár", async ({ page }) => {
+test("szolgáltatási oldal: hat szolgáltatás, igények és funkciók, kapcsolódó referenciák csak ahol van, nincs ár", async ({ page }) => {
   await page.goto("/hu/studio/services");
   const services = page.locator("main section[id]");
   await expect(services).toHaveCount(6);
   await expect(page.getByRole("heading", { level: 2, name: "Webshopfejlesztés" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Tipikus üzleti igények" })).toHaveCount(6);
-  await expect(page.getByRole("heading", { name: "Kapcsolódó referenciák" })).toHaveCount(0);
+  // Kapcsolódó referencia csak ott jelenik meg, ahol van publikált munka (NOVAMED: 3 szolgáltatás).
+  await expect(page.getByRole("heading", { name: "Kapcsolódó referenciák" })).toHaveCount(3);
+  await expect(page.locator("#webshops").getByRole("heading", { name: "Kapcsolódó referenciák" })).toHaveCount(0);
+  await expect(page.locator("#interactive").getByRole("link", { name: "NOVAMED Clinic", exact: true })).toHaveAttribute("href", "/hu/studio/work/novamed-clinic");
   await expect(page.getByText(/\bFt\b|HUF|€/)).toHaveCount(0);
   await page.locator("#webshops").getByRole("link", { name: "Érdeklődöm erről" }).click();
   await expect(page).toHaveURL(/\/hu\/studio\/contact\?service=webshops$/);
@@ -130,12 +161,12 @@ test("nem létező referencia és ismeretlen Studio-útvonal: Studio-arculatú 4
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ez az oldal nem található.");
 });
 
-test("sitemap: a Studio oldalai szerepelnek, referenciaoldal (publikált nélkül) nem", async ({ request }) => {
+test("sitemap: a Studio oldalai és a publikált referencia szerepelnek, tesztadat nem", async ({ request }) => {
   const xml = await (await request.get("/sitemap.xml")).text();
-  for (const path of ["/hu/studio", "/en/studio/work", "/hu/studio/services", "/en/studio/contact"]) {
+  for (const path of ["/hu/studio", "/en/studio/work", "/hu/studio/services", "/en/studio/contact", "/hu/studio/work/novamed-clinic", "/en/studio/work/novamed-clinic"]) {
     expect(xml).toContain(`${path}</loc>`);
   }
-  expect(xml).not.toContain("/studio/work/");
+  expect(xml).not.toContain("fixture-");
   expect(xml).toContain("/hu/projects/stockflow");
   const robots = await (await request.get("/robots.txt")).text();
   expect(robots).not.toContain("Disallow: /hu/studio");
@@ -150,7 +181,7 @@ test("csökkentett mozgás: a Studio animációi azonnal lefutnak, a tartalom l�
   await expect(page.getByRole("heading", { name: "Igényfelmérés" })).toBeVisible();
 });
 
-for (const path of ["/hu/studio", "/en/studio/work", "/hu/studio/services", "/hu/studio/contact", "/hu/studio/work/nincs-ilyen"]) {
+for (const path of ["/hu/studio", "/en/studio/work", "/hu/studio/work/novamed-clinic", "/en/studio/work/novamed-clinic", "/hu/studio/services", "/hu/studio/contact", "/hu/studio/work/nincs-ilyen"]) {
   test(`${path}: nincs súlyos akadálymentességi hiba`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(path);

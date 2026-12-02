@@ -188,15 +188,17 @@ webdesignt és webáruházakat mutat be vállalkozásoknak. Ugyanabban az alkalm
 mint a fejlesztői portfólió, de saját layouttal, navigációval, színvilággal és
 tipográfiával.
 
-> **Állapot:** a Studio-referenciák katalógusa jelenleg **üres**. Az oldal referenciák
-> nélkül is teljes értékű (szolgáltatások, folyamat, kapcsolat); a „Munkáink” oldal
-> kulturált üres állapotot mutat, a főoldali kiemelt munkák szakasz pedig nem jelenik
-> meg. A végleges referenciákat később, külön adjuk hozzá.
+> **Referenciák:** jelenleg egy publikált referencia van, a
+> [NOVAMED Clinic](https://novamed-clinic-xi.vercel.app/hu) (fiktív magánklinika,
+> koncepcióprojekt; `src/content/studio/projects/novamed-clinic.ts`). Az oldal referenciák
+> nélkül is teljes értékű: üres katalógusnál a „Munkáink” oldal kulturált üres állapotot
+> mutat, a kiemelt munkák szakasz pedig nem jelenik meg (ezt külön buildváltozat teszteli).
 
 | Asztali nézet | Mobilnézet |
 | --- | --- |
 | ![Studio főoldal](docs/screenshots/studio-home-desktop.png) | ![Studio főoldal mobilon](docs/screenshots/studio-home-mobile.png) |
-| ![Szolgáltatások](docs/screenshots/studio-services-desktop.png) | ![Üres referenciakatalógus mobilon](docs/screenshots/studio-work-empty-mobile.png) |
+| ![Szolgáltatások](docs/screenshots/studio-services-desktop.png) | ![Üres referenciakatalógus mobilon (üres állapot)](docs/screenshots/studio-work-empty-mobile.png) |
+| ![Referenciaoldal: NOVAMED Clinic](docs/screenshots/studio-reference-desktop.png) | ![Referenciaoldal mobilon](docs/screenshots/studio-reference-mobile.png) |
 | ![Kapcsolatfelvétel](docs/screenshots/studio-contact-desktop.png) | |
 
 A fejlesztői főoldal „Két irány” szakasza mindkét felületre visz (kötelező
@@ -367,30 +369,36 @@ esetén a teljes Studio `noindex`.
    beállításai (`STUDIO_*`, lásd [Publikálási beállítások](#publikálási-beállítások))
    szintén itt adhatók meg; ha nincsenek megadva, a `src/config/studio.ts`
    alapértékei érvényesek.
-4. Deploy. Saját domain a projekt **Settings → Domains** menüpontjában adható meg;
+4. A Vercel Web Analytics be van kötve (`@vercel/analytics`, a gyökér layoutban);
+   a gyűjtéshez a Vercel projektben az **Analytics** fület kell engedélyezni. Helyi
+   futtatáskor nem küld adatot.
+5. Deploy. Saját domain a projekt **Settings → Domains** menüpontjában adható meg;
    utána frissítsd a `NEXT_PUBLIC_SITE_URL` értékét és deployolj újra.
 
 ## Tesztek futtatása
 
 ```bash
-npm run build:e2e                 # három buildváltozat (lásd lent)
+npm run build:e2e                 # négy buildváltozat (lásd lent)
 npx playwright install chromium   # első alkalommal
 npm run test:e2e
 ```
 
-A `build:e2e` három, egymás mellett futtatható buildet készít, a Playwright pedig
-mindhármat elindítja:
+A `build:e2e` négy, egymás mellett futtatható buildet készít, a Playwright pedig
+mind a négyet elindítja:
 
 | Port | Build | Mappa | Mit tesztel |
 | --- | --- | --- | --- |
-| 3200 | `npm run build` | `.next` | a valódi production oldal (üres Studio-katalógus) |
-| 3201 | `npm run build:fixtures` | `.next-fixtures` | Studio izolált tesztreferenciákkal (`STUDIO_FIXTURES=1`) |
+| 3200 | `npm run build` | `.next` | a valódi production oldal (valódi Studio-referenciák) |
+| 3201 | `npm run build:fixtures` | `.next-fixtures` | Studio kizárólag tesztreferenciákkal (`STUDIO_FIXTURES=1`) |
 | 3202 | `npm run build:disabled` | `.next-disabled` | kikapcsolt Studio (`STUDIO_ENABLED=false`) |
+| 3203 | `npm run build:empty` | `.next-empty` | üres Studio-katalógus (`STUDIO_EMPTY_CATALOG=1`) |
 
 A tesztreferenciák (`e2e/fixtures/studio`) csak a 3201-es változatban léteznek: a
 generátor ilyenkor egy gitignore-olt fájlba (`src/content/studio/fixtures.generated.ts`)
 és mappába (`public/studio/__fixtures__`) teszi őket, a normál build pedig mindkettőt
-kiüríti – a production oldalra nem kerülhetnek ki. Telepített
+kiüríti – a production oldalra nem kerülhetnek ki. A valódi referenciák minden
+buildben validálódnak, de a 3201-es és 3203-as változatban nem jelennek meg, így a
+tesztkatalógus izolált. Telepített
 Chrome is használható a letöltött böngésző helyett:
 
 ```bash
@@ -428,7 +436,7 @@ A nyilvános oldalon nem jelennek meg üres mezők, de a teljes profilhoz ezek k
   megosztható képernyőképek (`src/content/projects/muszakiworld.ts`).
 - **Hozzájárulások:** a StockFlow és a LogScope `contributions` mezője.
 - **Közös e-mail-cím:** `contactEmail` a `src/config/site.ts` fájlban.
-- **Web Studio-referenciák:** még egy sincs (lásd
+- **További Web Studio-referenciák** (lásd
   [Új referencia hozzáadása](#új-referencia-hozzáadása)).
 - **Web Studio üzleti elérhetősége:** `STUDIO_CONTACT_EMAIL` és – ha lesz űrlapkezelő –
   `STUDIO_FORM_ENDPOINT` (lásd [Kapcsolatfelvétel](#kapcsolatfelvétel)).

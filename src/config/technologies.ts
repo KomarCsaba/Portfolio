@@ -17,6 +17,10 @@ export const technologies = {
   nextjs: { label: "Next.js", group: "framework" },
   react: { label: "React", group: "framework" },
   tailwind: { label: "Tailwind CSS", group: "framework" },
+  "next-intl": { label: "next-intl", group: "framework" },
+  "react-hook-form": { label: "React Hook Form", group: "framework" },
+  zod: { label: "Zod", group: "framework" },
+  "date-fns": { label: "date-fns", group: "framework" },
   dbi: { label: "DBI", group: "framework" },
   postgresql: { label: "PostgreSQL", group: "database" },
   sqlite: { label: "SQLite", group: "database" },
@@ -24,8 +28,11 @@ export const technologies = {
   playwright: { label: "Playwright", group: "testing" },
   test2: { label: "Test2", group: "testing" },
   junit: { label: "JUnit", group: "testing" },
+  vitest: { label: "Vitest", group: "testing" },
+  "axe-core": { label: "axe-core", group: "testing" },
   docker: { label: "Docker", group: "infrastructure" },
   "github-actions": { label: "GitHub Actions", group: "infrastructure" },
+  vercel: { label: "Vercel", group: "infrastructure" },
   git: { label: "Git", group: "tooling" },
 } as const satisfies Record<string, Technology>;
 

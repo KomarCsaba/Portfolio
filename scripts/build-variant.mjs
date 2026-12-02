@@ -2,6 +2,7 @@
 //
 //   node scripts/build-variant.mjs fixtures   – Studio-tesztfixture-ökkel (.next-fixtures)
 //   node scripts/build-variant.mjs disabled   – kikapcsolt Studióval (.next-disabled)
+//   node scripts/build-variant.mjs empty      – üres Studio-katalógussal (.next-empty)
 //
 // A Playwright ezeket külön porton indítja (playwright.config.ts). A production build
 // (npm run build) ezektől független, és soha nem tartalmaz tesztfixture-t.
@@ -10,6 +11,7 @@ import { spawnSync } from "node:child_process";
 export const variants = {
   fixtures: { NEXT_DIST_DIR: ".next-fixtures", STUDIO_FIXTURES: "1" },
   disabled: { NEXT_DIST_DIR: ".next-disabled", STUDIO_ENABLED: "false" },
+  empty: { NEXT_DIST_DIR: ".next-empty", STUDIO_EMPTY_CATALOG: "1" },
 };
 
 const name = process.argv[2];

@@ -30,7 +30,15 @@ if (errors.length > 0) {
   throw new Error(`Hibás Studio-tartalom:\n- ${errors.join("\n- ")}`);
 }
 
-const published = records
+// Tesztelési buildváltozatok (scripts/build-variant.mjs): a valódi referenciák minden
+// buildben validálódnak, de a tesztkatalógus izolált –
+//   STUDIO_FIXTURES=1        csak a tesztfixture-ök látszanak,
+//   STUDIO_EMPTY_CATALOG=1   üres katalógus (az üres állapotok tesztjéhez).
+// A production buildben egyik sincs beállítva: ott a valódi referenciák látszanak.
+const visible: StudioProject[] =
+  process.env.STUDIO_EMPTY_CATALOG === "1" ? [] : studioFixtureProjects.length > 0 ? studioFixtureProjects : allStudioProjects;
+
+const published = visible
   .filter((p) => p.publicationStatus === "published")
   .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
 

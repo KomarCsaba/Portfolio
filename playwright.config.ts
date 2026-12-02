@@ -6,14 +6,16 @@ import { defineConfig, devices } from "@playwright/test";
 //   E2E_SKIP_SERVER=1       nem indít saját szervert (pl. már futó példány ellen)
 //   PW_CHROMIUM_EXECUTABLE  a Playwright saját böngészője helyett egy telepített Chrome
 //
-// Három buildváltozat fut párhuzamosan (előtte: `npm run build:e2e`):
-//   3200 – production build (üres Studio-katalógus, alapértelmezett beállítások)
-//   3201 – Studio-tesztfixture-ökkel (.next-fixtures, STUDIO_FIXTURES=1)
+// Négy buildváltozat fut párhuzamosan (előtte: `npm run build:e2e`):
+//   3200 – production build (valódi Studio-referenciák, alapértelmezett beállítások)
+//   3201 – csak Studio-tesztfixture-ökkel (.next-fixtures, STUDIO_FIXTURES=1)
 //   3202 – kikapcsolt Studióval (.next-disabled, STUDIO_ENABLED=false)
+//   3203 – üres Studio-katalógussal (.next-empty, STUDIO_EMPTY_CATALOG=1)
 // A tesztfixture-ök csak a 3201-es változatban léteznek, a production buildbe nem kerülnek.
 const port = 3200;
 const fixturesPort = 3201;
 const disabledPort = 3202;
+const emptyPort = 3203;
 const baseURL = process.env.E2E_BASE_URL ?? `http://localhost:${port}`;
 const executablePath = process.env.PW_CHROMIUM_EXECUTABLE || undefined;
 const desktop = { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 }, launchOptions: { executablePath } };
@@ -42,7 +44,7 @@ export default defineConfig({
     {
       name: "desktop",
       use: desktop,
-      testIgnore: [/mobile\.spec\.ts/, /studio-fixtures\.spec\.ts/, /studio-disabled\.spec\.ts/],
+      testIgnore: [/mobile\.spec\.ts/, /studio-fixtures\.spec\.ts/, /studio-disabled\.spec\.ts/, /studio-empty\.spec\.ts/],
     },
     {
       name: "mobile",
@@ -59,6 +61,11 @@ export default defineConfig({
       use: { ...desktop, baseURL: `http://localhost:${disabledPort}` },
       testMatch: /studio-disabled\.spec\.ts/,
     },
+    {
+      name: "studio-empty",
+      use: { ...desktop, baseURL: `http://localhost:${emptyPort}` },
+      testMatch: /studio-empty\.spec\.ts/,
+    },
   ],
   webServer: process.env.E2E_SKIP_SERVER
     ? undefined
@@ -66,5 +73,6 @@ export default defineConfig({
         server(port),
         server(fixturesPort, { NEXT_DIST_DIR: ".next-fixtures", STUDIO_FIXTURES: "1" }),
         server(disabledPort, { NEXT_DIST_DIR: ".next-disabled", STUDIO_ENABLED: "false" }),
+        server(emptyPort, { NEXT_DIST_DIR: ".next-empty", STUDIO_EMPTY_CATALOG: "1" }),
       ],
 });

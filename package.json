@@ -16,9 +16,11 @@
     "check": "npm run typecheck && npm run lint && npm run build",
     "build:fixtures": "node scripts/build-variant.mjs fixtures",
     "build:disabled": "node scripts/build-variant.mjs disabled",
-    "build:e2e": "npm run build && npm run build:disabled && npm run build:fixtures"
+    "build:empty": "node scripts/build-variant.mjs empty",
+    "build:e2e": "npm run build && npm run build:disabled && npm run build:empty && npm run build:fixtures"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.85.0",
     "motion": "^14.14.0",
