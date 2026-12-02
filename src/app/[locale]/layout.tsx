@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Geist, Geist_Mono } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import { Analytics } from "@vercel/analytics/next";
 import { routing } from "@/i18n/routing";
 import { siteConfig } from "@/config/site";
 import "@/styles/globals.css";
@@ -67,6 +68,7 @@ export default async function LocaleLayout({
         {/* A fejlécet, a <main> elemet és a láblécet a felületenkénti layoutok adják:
             (engineering)/layout.tsx – fejlesztői portfólió, studio/layout.tsx – Web Studio. */}
         <NextIntlClientProvider messages={clientMessages}>{children}</NextIntlClientProvider>
+        <Analytics />
       </body>
     </html>
   );
