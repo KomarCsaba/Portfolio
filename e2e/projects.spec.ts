@@ -110,6 +110,8 @@ test.describe("képernyőkép-galéria", () => {
     await dialog.getByRole("button", { name: "Előző kép" }).click();
     await expect(dialog.getByText("2 / 5")).toBeVisible();
 
+    await page.keyboard.press("ArrowLeft");
+    await expect(dialog.getByText("1 / 5")).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
     await expect(trigger).toBeFocused();

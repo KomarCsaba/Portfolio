@@ -35,6 +35,7 @@ test("katalógus: négy publikált referencia, vázlat és archivált nélkül; 
   await filters.getByRole("button", { name: "Újratervezés" }).click();
   await expect(cards).toHaveCount(1);
   await expect(cards.first()).toContainText("Fixture Delta");
+  await expect(cards.first().locator("..")).toHaveCSS("margin-top", "0px");
   await filters.getByRole("button", { name: "Webáruház" }).click();
   await expect(cards).toHaveCount(0);
   await expect(page.getByText("Nincs a szűrésnek megfelelő referencia.")).toBeVisible();
@@ -109,10 +110,10 @@ test("galéria: lightbox billentyűzettel és érintéses lapozással, a fókusz
   await surface.dispatchEvent("pointerup", { pointerType: "touch", clientX: box.x + box.width * 0.2, clientY: y });
   await expect(dialog.getByText("2 / 2")).toBeVisible();
 
-  // Bezáráskor a fókusz az utoljára megtekintett kép bélyegképére kerül.
+  // Bezáráskor a fókusz a galériát megnyitó bélyegképre kerül.
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
-  await expect(page.getByRole("button", { name: "Kép megnyitása nagyban: Tesztkép: teljes oldal" })).toBeFocused();
+  await expect(trigger).toBeFocused();
 
   await trigger.click();
   await page.keyboard.press("Escape");

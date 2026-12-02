@@ -39,17 +39,13 @@ export function StudioGallery({
 }) {
   const t = useTranslations("studio.gallery");
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const triggerRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const openerRef = useRef<HTMLButtonElement | null>(null);
   const pointerStart = useRef<number | null>(null);
   const [index, setIndex] = useState<number | null>(null);
   const [direction, setDirection] = useState(0);
-  const indexRef = useRef<number | null>(null);
 
-  useEffect(() => {
-    indexRef.current = index;
-  }, [index]);
-
-  const open = (i: number) => {
+  const open = (i: number, opener: HTMLButtonElement) => {
+    openerRef.current = opener;
     setDirection(0);
     setIndex(i);
     dialogRef.current?.showModal();
@@ -68,8 +64,8 @@ export function StudioGallery({
     const dialog = dialogRef.current;
     if (!dialog) return;
     const onClose = () => {
-      const last = indexRef.current;
-      if (last !== null) triggerRefs.current[last]?.focus();
+      openerRef.current?.focus();
+      openerRef.current = null;
       setIndex(null);
     };
     dialog.addEventListener("close", onClose);
@@ -115,11 +111,8 @@ export function StudioGallery({
             <li key={img.src}>
               <figure>
                 <button
-                  ref={(el) => {
-                    triggerRefs.current[i] = el;
-                  }}
                   type="button"
-                  onClick={() => open(i)}
+                  onClick={(event) => open(i, event.currentTarget)}
                   className="group relative block w-full text-left"
                   aria-label={t("open", { title: img.alt })}
                 >

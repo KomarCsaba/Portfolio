@@ -91,7 +91,7 @@ export function StudioWorkFilters({
       )}
       <ul className="grid gap-x-10 gap-y-20 md:grid-cols-2">
         {cards.map((card, i) => (
-          <li key={items[i]?.slug ?? i} hidden={!visible[i]} className={cn(i % 2 === 1 && "md:mt-28")}>
+          <li key={items[i]?.slug ?? i} hidden={!visible[i]} className="md:[&:nth-child(even_of_:not([hidden]))]:mt-28">
             {card}
           </li>
         ))}
