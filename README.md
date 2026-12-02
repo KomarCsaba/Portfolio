@@ -188,9 +188,9 @@ webdesignt és webáruházakat mutat be vállalkozásoknak. Ugyanabban az alkalm
 mint a fejlesztői portfólió, de saját layouttal, navigációval, színvilággal és
 tipográfiával.
 
-> **Referenciák:** jelenleg egy publikált referencia van, a
-> [NOVAMED Clinic](https://novamed-clinic-xi.vercel.app/hu) (fiktív magánklinika,
-> koncepcióprojekt; `src/content/studio/projects/novamed-clinic.ts`). Az oldal referenciák
+> **Referenciák:** jelenleg két publikált koncepcióprojekt van: a
+> [NOVAMED Clinic](https://novamed-clinic-xi.vercel.app/hu) (`src/content/studio/projects/novamed-clinic.ts`)
+> és az [AUREL Estates](https://aurelestates.vercel.app/hu) (`src/content/studio/projects/aurel-estates.ts`). Az oldal referenciák
 > nélkül is teljes értékű: üres katalógusnál a „Munkáink” oldal kulturált üres állapotot
 > mutat, a kiemelt munkák szakasz pedig nem jelenik meg (ezt külön buildváltozat teszteli).
 

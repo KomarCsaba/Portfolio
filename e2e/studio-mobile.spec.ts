@@ -29,7 +29,7 @@ test("a Studio menügombja megfelelő érintési célméretű", async ({ page })
   expect(box!.height).toBeGreaterThanOrEqual(44);
 });
 
-for (const path of ["/hu/studio", "/en/studio", "/hu/studio/work", "/hu/studio/work/novamed-clinic", "/hu/studio/services", "/en/studio/services", "/hu/studio/contact"]) {
+for (const path of ["/hu/studio", "/en/studio", "/hu/studio/work", "/hu/studio/work/novamed-clinic", "/hu/studio/work/aurel-estates", "/hu/studio/services", "/en/studio/services", "/hu/studio/contact"]) {
   test(`${path}: nincs vízszintes görgetés mobilon`, async ({ page }) => {
     await page.goto(path);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

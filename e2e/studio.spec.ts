@@ -18,13 +18,13 @@ for (const path of studioPages) {
   });
 }
 
-test("a Studio főoldala: fő üzenet, kapcsolat CTA és a kiemelt NOVAMED Clinic referencia", async ({ page }) => {
+test("a Studio főoldala: fő üzenet, kapcsolat CTA és a kiemelt referenciák", async ({ page }) => {
   await page.goto("/hu/studio");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Weboldalak, amelyekre emlékeznek.");
   const main = page.getByRole("main");
   await expect(main.getByRole("link", { name: "Beszéljünk a projektjéről" })).toHaveAttribute("href", "/hu/studio/contact");
   const selected = page.getByRole("region", { name: "Válogatott munkáink" });
-  await expect(selected.getByRole("heading", { level: 3, name: "NOVAMED Clinic" })).toBeVisible();
+  await expect(selected.getByRole("heading", { level: 3 })).toHaveText(["NOVAMED Clinic", "AUREL Estates"]);
   await expect(main.getByRole("link", { name: /^Munkáink/ }).first()).toHaveAttribute("href", "/hu/studio/work");
   await expect(page.getByRole("heading", { name: "Építsük meg a következő weboldalát." })).toBeVisible();
 
@@ -33,12 +33,17 @@ test("a Studio főoldala: fő üzenet, kapcsolat CTA és a kiemelt NOVAMED Clini
   await expect(page.getByRole("heading", { name: "Let's build your next website." })).toBeVisible();
 });
 
-test("katalógus: a NOVAMED Clinic referencia a referenciaoldalra visz", async ({ page }) => {
+test("katalógus: a publikált referenciák a referenciaoldalra visznek", async ({ page }) => {
   await page.goto("/hu/studio/work");
   const cards = page.getByRole("main").locator("li:not([hidden]) article");
-  await expect(cards).toHaveCount(1);
+  await expect(cards).toHaveCount(2);
+  await expect(cards.getByRole("heading", { level: 2 })).toHaveText(["NOVAMED Clinic", "AUREL Estates"]);
   await page.getByRole("link", { name: /NOVAMED Clinic/ }).first().click();
   await expect(page).toHaveURL(/\/hu\/studio\/work\/novamed-clinic$/);
+
+  await page.goto("/hu/studio/work");
+  await page.getByRole("link", { name: /AUREL Estates/ }).first().click();
+  await expect(page).toHaveURL(/\/hu\/studio\/work\/aurel-estates$/);
 });
 
 test("NOVAMED Clinic referenciaoldal: koncepcióprojekt, ellenőrzött élő link, GitHub, képek betöltődnek", async ({ page }) => {
@@ -70,6 +75,34 @@ test("NOVAMED Clinic referenciaoldal: koncepcióprojekt, ellenőrzött élő lin
   await expect(page.getByText("Concept project").first()).toBeVisible();
 });
 
+test("AUREL Estates referenciaoldal: koncepcióprojekt, ellenőrzött élő link, GitHub, képek betöltődnek", async ({ page }) => {
+  await page.goto("/hu/studio/work/aurel-estates");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("AUREL Estates");
+  await expect(page.getByRole("definition").filter({ hasText: "Koncepcióprojekt" })).toBeVisible();
+  const live = page.getByRole("link", { name: /Weboldal megnyitása/ });
+  await expect(live).toHaveAttribute("href", "https://aurelestates.vercel.app/hu");
+  await expect(live).toHaveAttribute("target", "_blank");
+  await expect(live).toHaveAttribute("rel", /noopener/);
+  await expect(page.getByRole("link", { name: /Forráskód/ })).toHaveAttribute("href", "https://github.com/KomarCsaba/AurelEstates");
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /\/studio\/projects\/aurel-estates\/cover\.jpg$/);
+  await expect(page.getByText("#F7F5EF")).toBeVisible();
+
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += 600) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 60));
+    }
+  });
+  const images = page.getByRole("main").locator("img");
+  expect(await images.count()).toBeGreaterThan(5);
+  await expect
+    .poll(() => images.evaluateAll((els) => els.filter((el) => !(el as HTMLImageElement).complete || (el as HTMLImageElement).naturalWidth === 0).length))
+    .toBe(0);
+
+  await page.goto("/en/studio/work/aurel-estates");
+  await expect(page.getByText("Concept project").first()).toBeVisible();
+});
+
 test("Engineering ↔ Studio navigáció mindkét irányban", async ({ page }) => {
   await page.goto("/hu");
   await page.getByRole("navigation", { name: "Fő navigáció" }).getByRole("link", { name: "Web Studio" }).click();
@@ -95,6 +128,7 @@ test("a fejlesztői főoldalon két belépési irány, választóképernyő nél
   await expect(paths.locator('a[href="/hu/studio"]')).toHaveCount(1);
   await expect(paths.getByText("Válogatott Studio-munkák")).toBeVisible();
   await expect(paths.getByRole("link", { name: /NOVAMED Clinic/ })).toHaveAttribute("href", "/hu/studio/work/novamed-clinic");
+  await expect(paths.getByRole("link", { name: /AUREL Estates/ })).toHaveAttribute("href", "/hu/studio/work/aurel-estates");
 });
 
 test("a nyelvváltó megtartja a Studio-oldalt", async ({ page }) => {
@@ -163,7 +197,16 @@ test("nem létező referencia és ismeretlen Studio-útvonal: Studio-arculatú 4
 
 test("sitemap: a Studio oldalai és a publikált referencia szerepelnek, tesztadat nem", async ({ request }) => {
   const xml = await (await request.get("/sitemap.xml")).text();
-  for (const path of ["/hu/studio", "/en/studio/work", "/hu/studio/services", "/en/studio/contact", "/hu/studio/work/novamed-clinic", "/en/studio/work/novamed-clinic"]) {
+  for (const path of [
+    "/hu/studio",
+    "/en/studio/work",
+    "/hu/studio/services",
+    "/en/studio/contact",
+    "/hu/studio/work/novamed-clinic",
+    "/en/studio/work/novamed-clinic",
+    "/hu/studio/work/aurel-estates",
+    "/en/studio/work/aurel-estates",
+  ]) {
     expect(xml).toContain(`${path}</loc>`);
   }
   expect(xml).not.toContain("fixture-");
@@ -181,7 +224,7 @@ test("csökkentett mozgás: a Studio animációi azonnal lefutnak, a tartalom l�
   await expect(page.getByRole("heading", { name: "Igényfelmérés" })).toBeVisible();
 });
 
-for (const path of ["/hu/studio", "/en/studio/work", "/hu/studio/work/novamed-clinic", "/en/studio/work/novamed-clinic", "/hu/studio/services", "/hu/studio/contact", "/hu/studio/work/nincs-ilyen"]) {
+for (const path of ["/hu/studio", "/en/studio/work", "/hu/studio/work/novamed-clinic", "/en/studio/work/novamed-clinic", "/hu/studio/work/aurel-estates", "/en/studio/work/aurel-estates", "/hu/studio/services", "/hu/studio/contact", "/hu/studio/work/nincs-ilyen"]) {
   test(`${path}: nincs súlyos akadálymentességi hiba`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(path);

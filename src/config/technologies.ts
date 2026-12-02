@@ -18,6 +18,8 @@ export const technologies = {
   react: { label: "React", group: "framework" },
   tailwind: { label: "Tailwind CSS", group: "framework" },
   "next-intl": { label: "next-intl", group: "framework" },
+  motion: { label: "Motion", group: "framework" },
+  leaflet: { label: "Leaflet", group: "framework" },
   "react-hook-form": { label: "React Hook Form", group: "framework" },
   zod: { label: "Zod", group: "framework" },
   "date-fns": { label: "date-fns", group: "framework" },

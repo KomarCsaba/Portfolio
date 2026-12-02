@@ -1,4 +1,9 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { expect, test } from "@playwright/test";
+import { allStudioProjects } from "@/content/studio/projects/index.generated";
+import { technologies } from "@/config/technologies";
+import { getProjects } from "@/lib/content";
 import { validateStudioProjects, type StudioValidationContext } from "@/lib/studio-validation";
 import type { StudioProject } from "@/types/studio";
 import fixtureAlpha from "./fixtures/studio/fixture-alpha";
@@ -18,6 +23,15 @@ const variant = (overrides: Partial<StudioProject>): StudioProject => ({ ...fixt
 
 test("a hiánytalan tesztadatok érvényesek, a hiányos vázlat nem töri el a buildet", () => {
   expect(validate(fixtureAlpha, fixtureBeta, fixtureDraft)).toEqual([]);
+});
+
+test("a nyilvános Studio-referenciák érvényesek és minden képfájl létezik", () => {
+  const realErrors = validateStudioProjects(allStudioProjects, {
+    engineeringProjectIds: new Set(getProjects().map((p) => p.id)),
+    technologyIds: new Set(Object.keys(technologies)),
+    imageExists: (src) => existsSync(join(process.cwd(), "public", src)),
+  });
+  expect(realErrors).toEqual([]);
 });
 
 test("üres katalógus érvényes", () => {
