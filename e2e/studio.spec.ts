@@ -24,7 +24,7 @@ test("a Studio főoldala: fő üzenet, kapcsolat CTA és a kiemelt referenciák"
   const main = page.getByRole("main");
   await expect(main.getByRole("link", { name: "Beszéljünk a projektjéről" })).toHaveAttribute("href", "/hu/studio/contact");
   const selected = page.getByRole("region", { name: "Válogatott munkáink" });
-  await expect(selected.getByRole("heading", { level: 3 })).toHaveText(["NOVAMED Clinic", "AUREL Estates", "FORGE Engineering"]);
+  await expect(selected.getByRole("heading", { level: 3 })).toHaveText(["NOVAMED Clinic", "AUREL Estates", "FORGE Engineering", "NOIR"]);
   await expect(main.getByRole("link", { name: /^Munkáink/ }).first()).toHaveAttribute("href", "/hu/studio/work");
   await expect(page.getByRole("heading", { name: "Építsük meg a következő weboldalát." })).toBeVisible();
 
@@ -36,8 +36,8 @@ test("a Studio főoldala: fő üzenet, kapcsolat CTA és a kiemelt referenciák"
 test("katalógus: a publikált referenciák a referenciaoldalra visznek", async ({ page }) => {
   await page.goto("/hu/studio/work");
   const cards = page.getByRole("main").locator("li:not([hidden]) article");
-  await expect(cards).toHaveCount(3);
-  await expect(cards.getByRole("heading", { level: 2 })).toHaveText(["NOVAMED Clinic", "AUREL Estates", "FORGE Engineering"]);
+  await expect(cards).toHaveCount(4);
+  await expect(cards.getByRole("heading", { level: 2 })).toHaveText(["NOVAMED Clinic", "AUREL Estates", "FORGE Engineering", "NOIR"]);
   await page.getByRole("link", { name: /NOVAMED Clinic/ }).first().click();
   await expect(page).toHaveURL(/\/hu\/studio\/work\/novamed-clinic$/);
 
@@ -241,6 +241,8 @@ test("sitemap: a Studio oldalai és a publikált referencia szerepelnek, tesztad
     "/en/studio/work/aurel-estates",
     "/hu/studio/work/forge-engineering",
     "/en/studio/work/forge-engineering",
+    "/hu/studio/work/noir",
+    "/en/studio/work/noir",
   ]) {
     expect(xml).toContain(`${path}</loc>`);
   }

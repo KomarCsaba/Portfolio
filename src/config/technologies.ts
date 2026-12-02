@@ -15,6 +15,7 @@ export const technologies = {
   "spring-boot": { label: "Spring Boot", group: "framework" },
   "spring-security": { label: "Spring Security", group: "framework" },
   nextjs: { label: "Next.js", group: "framework" },
+  astro: { label: "Astro", group: "framework" },
   react: { label: "React", group: "framework" },
   nuxt: { label: "Nuxt", group: "framework" },
   vue: { label: "Vue", group: "framework" },
