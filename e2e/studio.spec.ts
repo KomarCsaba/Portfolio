@@ -117,7 +117,7 @@ test("FORGE Engineering referenciaoldal: koncepcióprojekt, ellenőrzött élő 
   await expect(live).toHaveAttribute("rel", /noopener/);
   await expect(page.getByRole("link", { name: /Forráskód/ })).toHaveAttribute("href", "https://github.com/KomarCsaba/FORGE_Engineering");
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /\/studio\/projects\/forge-engineering\/cover\.jpg$/);
-  await expect(page.getByText("#FF641E")).toBeVisible();
+  await expect(page.getByRole("region", { name: "Színpaletta", exact: true }).getByText("#FF641E", { exact: true })).toBeVisible();
 
   await page.evaluate(async () => {
     for (let y = 0; y < document.body.scrollHeight; y += 600) {

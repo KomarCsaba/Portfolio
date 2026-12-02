@@ -194,10 +194,10 @@ export default async function StudioProjectPage({ params }: Props) {
             />
             <div className="mt-14 space-y-16 lg:mt-20">
               {project.palette.length > 0 && (
-                <div>
-                  <h3 className="studio-eyebrow mb-6">{t("project.identity.palette")}</h3>
+                <section aria-labelledby="palette-title">
+                  <h3 id="palette-title" className="studio-eyebrow mb-6">{t("project.identity.palette")}</h3>
                   <PaletteSwatches colors={project.palette} locale={locale} />
-                </div>
+                </section>
               )}
               {project.typography.length > 0 && (
                 <div>

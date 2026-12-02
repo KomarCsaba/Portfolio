@@ -48,7 +48,21 @@ const noir: StudioProject = {
     },
     {
       title: { hu: "Asztalfoglalási bemutató", en: "Reservation demo" },
-      description: { hu: "A választott menü, az időpont és az ár egy közös foglalási összesítőbe kerül.", en: "The reservation summary brings together the selected menu, seating time and price." },
+      description: { hu: "A hétlépéses bemutató 1–8 főre kínál időpontokat. A naptár figyelembe veszi az asztalméretet, a nyitvatartást és a választott menü időtartamát.", en: "The seven-step demo offers seatings for parties of one to eight. Availability depends on table size, opening hours and the length of the selected menu." },
+    },
+    {
+      title: { hu: "Degusztációs menük és italpárosítás", en: "Tasting menus and drink pairings" },
+      description: {
+        hu: "A vendég a degusztációs oldalról a kiválasztott menüvel indíthatja el a foglalási bemutatót. Italpárosítást is választhat, az összesítő pedig a menü, az italok és a létszám alapján számolja ki az árat.",
+        en: "Guests can start the reservation demo with their tasting menu already selected, then add a drink pairing. The summary calculates the total from the menu, pairing and party size.",
+      },
+    },
+    {
+      title: { hu: "Ajánlatkérés privát rendezvényre", en: "Private event enquiries" },
+      description: {
+        hu: "A szervező megadhatja a rendezvény dátumát és a fejenkénti keretet. A demóűrlap helyben ellenőrzi a kapcsolattartási adatokat, így a folyamat üzenetküldés nélkül kipróbálható.",
+        en: "Organisers can specify the event date and a budget per guest. The demo validates contact details locally so visitors can try the enquiry without sending a message.",
+      },
     },
   ],
   palette: [
@@ -60,7 +74,7 @@ const noir: StudioProject = {
     { family: "Cormorant Garamond", role: { hu: "Címsorok", en: "Headings" } },
     { family: "DM Sans", role: { hu: "Kezelőfelület", en: "Interface" } },
   ],
-  technologies: ["astro", "react", "typescript", "tailwind", "gsap", "vercel"],
+  technologies: ["astro", "react", "typescript", "tailwind", "gsap", "zod", "playwright", "axe-core", "github-actions", "vercel"],
   createdAt: "2026-12-02",
   updatedAt: "2026-12-02",
 };
