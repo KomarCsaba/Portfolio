@@ -24,7 +24,7 @@ test("a Studio főoldala: fő üzenet, kapcsolat CTA és a kiemelt referenciák"
   const main = page.getByRole("main");
   await expect(main.getByRole("link", { name: "Beszéljünk a projektjéről" })).toHaveAttribute("href", "/hu/studio/contact");
   const selected = page.getByRole("region", { name: "Válogatott munkáink" });
-  await expect(selected.getByRole("heading", { level: 3 })).toHaveText(["NOVAMED Clinic", "AUREL Estates"]);
+  await expect(selected.getByRole("heading", { level: 3 })).toHaveText(["NOVAMED Clinic", "AUREL Estates", "FORGE Engineering"]);
   await expect(main.getByRole("link", { name: /^Munkáink/ }).first()).toHaveAttribute("href", "/hu/studio/work");
   await expect(page.getByRole("heading", { name: "Építsük meg a következő weboldalát." })).toBeVisible();
 
@@ -36,14 +36,18 @@ test("a Studio főoldala: fő üzenet, kapcsolat CTA és a kiemelt referenciák"
 test("katalógus: a publikált referenciák a referenciaoldalra visznek", async ({ page }) => {
   await page.goto("/hu/studio/work");
   const cards = page.getByRole("main").locator("li:not([hidden]) article");
-  await expect(cards).toHaveCount(2);
-  await expect(cards.getByRole("heading", { level: 2 })).toHaveText(["NOVAMED Clinic", "AUREL Estates"]);
+  await expect(cards).toHaveCount(3);
+  await expect(cards.getByRole("heading", { level: 2 })).toHaveText(["NOVAMED Clinic", "AUREL Estates", "FORGE Engineering"]);
   await page.getByRole("link", { name: /NOVAMED Clinic/ }).first().click();
   await expect(page).toHaveURL(/\/hu\/studio\/work\/novamed-clinic$/);
 
   await page.goto("/hu/studio/work");
   await page.getByRole("link", { name: /AUREL Estates/ }).first().click();
   await expect(page).toHaveURL(/\/hu\/studio\/work\/aurel-estates$/);
+
+  await page.goto("/hu/studio/work");
+  await page.getByRole("link", { name: /FORGE Engineering/ }).first().click();
+  await expect(page).toHaveURL(/\/hu\/studio\/work\/forge-engineering$/);
 });
 
 test("NOVAMED Clinic referenciaoldal: koncepcióprojekt, ellenőrzött élő link, GitHub, képek betöltődnek", async ({ page }) => {
@@ -103,6 +107,34 @@ test("AUREL Estates referenciaoldal: koncepcióprojekt, ellenőrzött élő link
   await expect(page.getByText("Concept project").first()).toBeVisible();
 });
 
+test("FORGE Engineering referenciaoldal: koncepcióprojekt, ellenőrzött élő link, GitHub, képek betöltődnek", async ({ page }) => {
+  await page.goto("/hu/studio/work/forge-engineering");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("FORGE Engineering");
+  await expect(page.getByRole("definition").filter({ hasText: "Koncepcióprojekt" })).toBeVisible();
+  const live = page.getByRole("link", { name: /Weboldal megnyitása/ });
+  await expect(live).toHaveAttribute("href", "https://forge-engineering-seven.vercel.app/hu");
+  await expect(live).toHaveAttribute("target", "_blank");
+  await expect(live).toHaveAttribute("rel", /noopener/);
+  await expect(page.getByRole("link", { name: /Forráskód/ })).toHaveAttribute("href", "https://github.com/KomarCsaba/FORGE_Engineering");
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /\/studio\/projects\/forge-engineering\/cover\.jpg$/);
+  await expect(page.getByText("#FF641E")).toBeVisible();
+
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += 600) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 60));
+    }
+  });
+  const images = page.getByRole("main").locator("img");
+  expect(await images.count()).toBeGreaterThan(5);
+  await expect
+    .poll(() => images.evaluateAll((els) => els.filter((el) => !(el as HTMLImageElement).complete || (el as HTMLImageElement).naturalWidth === 0).length))
+    .toBe(0);
+
+  await page.goto("/en/studio/work/forge-engineering");
+  await expect(page.getByText("Concept project").first()).toBeVisible();
+});
+
 test("Engineering ↔ Studio navigáció mindkét irányban", async ({ page }) => {
   await page.goto("/hu");
   await page.getByRole("navigation", { name: "Fő navigáció" }).getByRole("link", { name: "Web Studio" }).click();
@@ -129,6 +161,7 @@ test("a fejlesztői főoldalon két belépési irány, választóképernyő nél
   await expect(paths.getByText("Válogatott Studio-munkák")).toBeVisible();
   await expect(paths.getByRole("link", { name: /NOVAMED Clinic/ })).toHaveAttribute("href", "/hu/studio/work/novamed-clinic");
   await expect(paths.getByRole("link", { name: /AUREL Estates/ })).toHaveAttribute("href", "/hu/studio/work/aurel-estates");
+  await expect(paths.getByRole("link", { name: /FORGE Engineering/ })).toHaveAttribute("href", "/hu/studio/work/forge-engineering");
 });
 
 test("a nyelvváltó megtartja a Studio-oldalt", async ({ page }) => {
@@ -206,6 +239,8 @@ test("sitemap: a Studio oldalai és a publikált referencia szerepelnek, tesztad
     "/en/studio/work/novamed-clinic",
     "/hu/studio/work/aurel-estates",
     "/en/studio/work/aurel-estates",
+    "/hu/studio/work/forge-engineering",
+    "/en/studio/work/forge-engineering",
   ]) {
     expect(xml).toContain(`${path}</loc>`);
   }
@@ -224,7 +259,7 @@ test("csökkentett mozgás: a Studio animációi azonnal lefutnak, a tartalom l�
   await expect(page.getByRole("heading", { name: "Igényfelmérés" })).toBeVisible();
 });
 
-for (const path of ["/hu/studio", "/en/studio/work", "/hu/studio/work/novamed-clinic", "/en/studio/work/novamed-clinic", "/hu/studio/work/aurel-estates", "/en/studio/work/aurel-estates", "/hu/studio/services", "/hu/studio/contact", "/hu/studio/work/nincs-ilyen"]) {
+for (const path of ["/hu/studio", "/en/studio/work", "/hu/studio/work/novamed-clinic", "/en/studio/work/novamed-clinic", "/hu/studio/work/aurel-estates", "/en/studio/work/aurel-estates", "/hu/studio/work/forge-engineering", "/en/studio/work/forge-engineering", "/hu/studio/services", "/hu/studio/contact", "/hu/studio/work/nincs-ilyen"]) {
   test(`${path}: nincs súlyos akadálymentességi hiba`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(path);
