@@ -7,6 +7,16 @@ interjúztatóknak és üzleti ügyfeleknek – magyarul és angolul.
 Az oldal tartalma strukturált, típusbiztos TypeScript-fájlokból épül fel: új projekt
 vagy fejlesztői adat felvételéhez nem kell komponenst módosítani.
 
+Az oldal két, egymástól részben elkülönülő felületből áll, egy Next.js-alkalmazásban és
+egy domainen:
+
+| Felület | Útvonalak | Célközönség |
+| --- | --- | --- |
+| **Engineering** – fejlesztői portfólió | `/`, `/projects`, `/developers`, `/contact` | munkáltatók, technikai interjúztatók |
+| **Web Studio** – webdesign és weboldalak | `/studio`, `/studio/work`, `/studio/services`, `/studio/contact` | vállalkozások, potenciális ügyfelek |
+
+A Web Studio leírása: [Web Studio](#web-studio).
+
 ## Technológiai stack
 
 | Terület | Eszköz |
@@ -52,10 +62,13 @@ A `dev`, `build` és `typecheck` előtt automatikusan lefut a `npm run content`,
 src/
 ├── app/
 │   ├── [locale]/                 # minden oldal nyelvi előtaggal
-│   │   ├── page.tsx              # főoldal
-│   │   ├── projects/             # projektlista és [slug] esettanulmány
-│   │   ├── developers/           # fejlesztők és [slug] profil
-│   │   ├── contact/
+│   │   ├── layout.tsx            # html/body, ugrólink, fordítások (mindkét felület)
+│   │   ├── (engineering)/        # route group: a fejlesztői portfólió saját layouttal
+│   │   │   ├── page.tsx          # főoldal
+│   │   │   ├── projects/         # projektlista és [slug] esettanulmány
+│   │   │   ├── developers/       # fejlesztők és [slug] profil
+│   │   │   └── contact/
+│   │   ├── studio/               # Web Studio saját layouttal (lásd lent)
 │   │   ├── opengraph-image.tsx   # generált Open Graph-kép
 │   │   └── not-found.tsx         # lokalizált 404
 │   ├── sitemap.ts, robots.ts
@@ -64,13 +77,16 @@ src/
 │   ├── sections/                 # a főoldal szakaszai
 │   ├── projects/                 # kártyák, szűrő, galéria, diagram, terminál
 │   ├── developers/
+│   ├── studio/                   # a Web Studio komponensei
 │   └── ui/                       # gombok, címkék, alap építőelemek
 ├── content/
 │   ├── projects/                 # egy fájl = egy projekt
 │   ├── developers/               # egy fájl = egy fejlesztő
+│   ├── studio/                   # Studio-referenciák és szolgáltatások
 │   └── principles.ts             # a „Mérnöki szemlélet” szakasz
 ├── config/
 │   ├── site.ts                   # márkanév, URL, közös e-mail
+│   ├── studio.ts                 # Web Studio publikálási és márkabeállításai
 │   └── technologies.ts           # technológia-regiszter
 ├── i18n/                         # next-intl útválasztás és betöltés
 ├── lib/                          # tartalom-hozzáférés, SEO, segédfüggvények
@@ -80,10 +96,13 @@ src/
 └── proxy.ts                      # nyelvi átirányítás (Next.js 16 „proxy”)
 public/
 ├── projects/<slug>/              # képernyőképek
+├── studio/projects/<slug>/       # Studio-referenciák képei
 ├── developers/                   # profilképek
 └── resumes/                      # önéletrajzok (PDF)
-e2e/                              # Playwright-tesztek
+e2e/                              # Playwright-tesztek (fixtures/studio: tesztadatok)
+docs/screenshots/                 # képernyőképek a dokumentációhoz
 scripts/generate-content-index.mjs
+scripts/build-variant.mjs         # tesztelési buildváltozatok
 ```
 
 ## Új projekt hozzáadása
@@ -162,25 +181,216 @@ A wordmark és a márkanév egyetlen helyen, a `src/config/site.ts` fájlban van
 (`name` – a fejlécben megjelenő wordmark, `shortName` – címekben és metaadatokban).
 Itt adható meg a közös kapcsolati e-mail-cím is (`contactEmail`).
 
+## Web Studio
+
+A Web Studio (`csaba+milán / studio`) a portfólió üzleti felülete: egyedi weboldalakat,
+webdesignt és webáruházakat mutat be vállalkozásoknak. Ugyanabban az alkalmazásban fut,
+mint a fejlesztői portfólió, de saját layouttal, navigációval, színvilággal és
+tipográfiával.
+
+> **Állapot:** a Studio-referenciák katalógusa jelenleg **üres**. Az oldal referenciák
+> nélkül is teljes értékű (szolgáltatások, folyamat, kapcsolat); a „Munkáink” oldal
+> kulturált üres állapotot mutat, a főoldali kiemelt munkák szakasz pedig nem jelenik
+> meg. A végleges referenciákat később, külön adjuk hozzá.
+
+| Asztali nézet | Mobilnézet |
+| --- | --- |
+| ![Studio főoldal](docs/screenshots/studio-home-desktop.png) | ![Studio főoldal mobilon](docs/screenshots/studio-home-mobile.png) |
+| ![Szolgáltatások](docs/screenshots/studio-services-desktop.png) | ![Üres referenciakatalógus mobilon](docs/screenshots/studio-work-empty-mobile.png) |
+| ![Kapcsolatfelvétel](docs/screenshots/studio-contact-desktop.png) | |
+
+A fejlesztői főoldal „Két irány” szakasza mindkét felületre visz (kötelező
+választóképernyő nélkül):
+
+![A két felület belépői a fejlesztői főoldalon](docs/screenshots/engineering-home-paths-desktop.png)
+
+### Útvonalak
+
+| Útvonal | Tartalom |
+| --- | --- |
+| `/{hu,en}/studio` | főoldal: hero, kiemelt munkák (ha van), szolgáltatások, folyamat, csapat, záró CTA |
+| `/{hu,en}/studio/work` | referenciakatalógus; legalább 4 referenciától iparág- és típusszűrő |
+| `/{hu,en}/studio/work/[slug]` | referenciaoldal (csak `published` referenciákhoz generálódik) |
+| `/{hu,en}/studio/services` | szolgáltatások, kapcsolódó publikált referenciákkal |
+| `/{hu,en}/studio/contact` | üzleti kapcsolatfelvétel, `?project=<slug>` / `?service=<id>` előválasztással |
+
+Ismeretlen Studio-útvonal és nem publikált referencia Studio-arculatú 404-et ad.
+
+### Felépítés
+
+- `src/app/[locale]/studio/layout.tsx` – Studio layout: display betűtípus (Instrument
+  Serif, `latin-ext`), `.studio-scope` wrapper, Studio fejléc/lábléc, kikapcsolt Studio
+  esetén 404.
+- `src/components/studio/` – `layout/` (fejléc mobilmenüvel, lábléc), `ui/` (konténer,
+  gombok, számozott szakaszcím, hero-geometria), `sections/` (főoldali szakaszok),
+  `projects/` (kártyák, szűrő, paletta- és tipográfia-bemutató), `gallery/`
+  (böngésző- és telefonkeret, lightbox), `contact/` (űrlap).
+- `src/lib/studio.ts` – adat-hozzáférés (csak publikált referenciák), validáció
+  buildkor; `src/lib/studio-validation.ts` – a validációs szabályok;
+  `src/lib/studio-seo.ts` – Studio-metaadatok.
+- `src/content/studio/services.ts` – a szolgáltatások; `src/content/studio/projects/` – a
+  referenciák (egy fájl = egy referencia).
+
+### Designrendszer
+
+A Studio saját tokenjei a `src/styles/globals.css` `@theme` blokkjában
+(`--color-studio-*`) és a `src/styles/studio.css` fájlban vannak. A `.studio-scope`
+osztály a közös tokeneket (`--color-fg`, `--color-canvas` stb.) a Studio világos
+palettájára képezi le, így a fejlesztői felület sötét megjelenése érintetlen marad.
+
+| Token | Érték | Szerep |
+| --- | --- | --- |
+| háttér | `#F4F2ED` | elsődleges világos háttér |
+| másodlagos háttér | `#E8E5DE` | kártyák, váltakozó szakaszok |
+| szöveg | `#171717` | elsődleges szöveg |
+| halvány szöveg | `#666660` | másodlagos szöveg (AA kontraszt) |
+| vonal | `#D7D4CC` | elválasztók, rácsvonalak |
+| sötét szakasz | `#101010` | `.studio-dark` szakaszok |
+| akcentus | `#947445` | visszafogott kiemelés felületen; szövegként `#6f5530` |
+
+Szerkesztőségi tipográfia (display serif + Geist), aszimmetrikus rácsok, számozott
+szakaszok, váltakozó világos/sötét blokkok. A mozgás CSS-animációkkal és Motionnel
+készül; `prefers-reduced-motion` esetén minden animáció azonnal lefut, JavaScript nélkül
+pedig minden tartalom látható.
+
+### Publikálási beállítások
+
+A központi konfiguráció a `src/config/studio.ts` fájlban van. Az alapértékek a kódban
+módosíthatók, a környezeti változók (build időben, pl. Vercelen) felülírják őket:
+
+| Változó | Alapérték | Hatás |
+| --- | --- | --- |
+| `STUDIO_ENABLED` | `true` | `false`: minden Studio-útvonal 404, a linkek és a sitemap-bejegyzések eltűnnek |
+| `STUDIO_SHOW_IN_NAV` | `true` | Web Studio link a fejlesztői fő navigációban és láblécben |
+| `STUDIO_SHOW_ON_HOME` | `true` | a „Két irány” belépő a fejlesztői főoldalon |
+| `STUDIO_INDEXABLE` | `true` | `false`: `noindex`, `robots.txt`-tiltás, kimarad a sitemapből |
+| `STUDIO_SERVICES_ENABLED` | `true` | a szolgáltatási oldal és a főoldali szolgáltatásblokk |
+| `STUDIO_CONTACT_EMAIL` | – | üzleti e-mail-cím (hiányában a `siteConfig.contactEmail`) |
+| `STUDIO_FORM_ENDPOINT` | – | űrlapkezelő HTTPS-végpontja (opcionális) |
+
+A márkanév a `studioConfig.brand` objektumban állítható (`name`, `suffix`). A fejlesztői
+portfólió működése egyik beállítástól sem függ. Változás után új build és deploy kell.
+
+### Adatmodell
+
+A `StudioProject` típus (`src/types/studio.ts`) fő mezői:
+
+| Mező | Leírás |
+| --- | --- |
+| `id`, `slug` | egyedi azonosító és URL-részlet (kisbetű, szám, kötőjel) |
+| `title`, `shortDescription`, `description`, `industry` | kétnyelvű szövegek (`{ hu, en }`) |
+| `websiteType` | `corporate`, `landing`, `webshop`, `portfolio`, `web-app`, `redesign` |
+| `projectKind` | `concept` (koncepció), `own` (saját), `client` (ügyfélmunka – csak `clientVerified: true` mellett) |
+| `publicationStatus` | `draft`, `published`, `archived` – **csak a `published` jelenik meg bárhol** |
+| `featured`, `order` | kiemelés a főoldalakon, sorrend |
+| `liveUrl` | `{ url, verifiedAt }` – csak HTTPS, az utolsó ellenőrzés dátumával |
+| `githubUrl`, `engineeringProjectId` | opcionális forráskód- és esettanulmány-hivatkozás |
+| `services` | kapcsolódó szolgáltatások azonosítói |
+| `coverImage`, `desktopImages`, `mobileImages`, `gallery` | képek (`src`, `width`, `height`, kétnyelvű `alt`, opcionális `caption`, `fullPage`) |
+| `businessOverview`, `designDirection` | opcionális: célközönség, cél, megközelítés, igények; designirány, képi világ |
+| `businessFeatures`, `palette`, `typography`, `technologies` | opcionális listák |
+| `createdAt`, `updatedAt` | `ÉÉÉÉ-HH-NN` |
+
+Az üres vagy hiányzó opcionális mezők szakaszai automatikusan elmaradnak a
+referenciaoldalról. A build validál (`src/lib/studio-validation.ts`): publikált
+referenciánál hiányzó fordítás, nem létező képfájl, hiányzó `alt`, nem HTTPS-es vagy
+ellenőrzési dátum nélküli élő link, nem létező esettanulmány vagy technológia, illetve
+megerősítés nélküli ügyfélprojekt esetén a build érthető hibaüzenettel leáll. Vázlatnál
+csak az alapadatokat ellenőrzi, így félkész referencia nem töri el a buildet.
+
+### Új referencia hozzáadása
+
+1. Hozd létre a képek mappáját: `public/studio/projects/<slug>/`. Ide kerül a borítókép
+   és a képernyőképek (ajánlott: WebP, asztali 1440×900, mobil 390×844; teljes oldalas
+   képnél `fullPage: true`). Csak publikálható, jóváhagyott képeket tegyél ide.
+2. Hozz létre egy fájlt: `src/content/studio/projects/<slug>.ts`, amely egy
+   `StudioProject` objektumot exportál alapértelmezettként. A teljes mezőkészlet
+   szerkezetére minta az `e2e/fixtures/studio/fixture-alpha.ts` (csak a szerkezetet
+   vedd át, a tesztszövegeket ne).
+3. Kezdd `publicationStatus: "draft"` állapottal: ilyenkor a referencia sehol nem
+   jelenik meg, közvetlen URL-en sem érhető el.
+4. Élő linknél ellenőrizd, hogy a weboldal elérhető, és add meg:
+   `liveUrl: { url: "https://…", verifiedAt: "ÉÉÉÉ-HH-NN" }`. Ügyfélmunkát csak a
+   megrendelő hozzájárulásával, `projectKind: "client"` és `clientVerified: true`
+   mellett jelölj.
+5. Ha van hozzá fejlesztői esettanulmány, add meg az `engineeringProjectId`-t (a
+   `src/content/projects` egyik projektjének `id`-ja); a referenciaoldal ekkor linkel rá.
+6. Ha minden kész, állítsd `publicationStatus: "published"` értékre, és futtasd az
+   `npm run check` parancsot. A tartalomindex (`index.generated.ts`) automatikusan
+   frissül; a referencia megjelenik a katalógusban, a szolgáltatásoknál és a
+   sitemapben, `featured: true` esetén a Studio és a fejlesztői főoldalon is.
+7. Visszavonáshoz `archived` (vagy `draft`) állapot: a referencia mindenhonnan eltűnik.
+
+### Szolgáltatások szerkesztése
+
+A szolgáltatások a `src/content/studio/services.ts` fájlban vannak (cím, összefoglaló,
+tipikus üzleti igények, funkciók – kétnyelvűen, árak nélkül). Az azonosítók listája a
+`studioServiceIds` tömb a `src/types/studio.ts` fájlban; új szolgáltatásnál ide is fel
+kell venni. A kapcsolódó referenciák automatikusan, a referenciák `services` mezője
+alapján jelennek meg.
+
+### Kapcsolatfelvétel
+
+A `/studio/contact` űrlap mezői: név, vállalkozás, e-mail, telefon, meglévő weboldal,
+projekttípus, igényelt funkciók, határidő, keretösszeg, üzenet. A kitöltött adatokból a
+böngészőben, helyben áll össze egy projektleírás, amely másolható – **adat nem kerül
+harmadik félhez**.
+
+- **Jelenleg (nincs beállítva semmi):** nincs „küldés” gomb és nincs sikerüzenet; az
+  oldal jelzi, hogy az online küldés még nem érhető el, és a leírás másolását kínálja.
+- `STUDIO_CONTACT_EMAIL` megadásakor megjelenik a „Megnyitás levelezőprogramban” gomb
+  (mailto, a látogató saját levelezőjében).
+- `STUDIO_FORM_ENDPOINT` megadásakor megjelenik az „Üzenet küldése” gomb, amely JSON-ként
+  POST-olja az adatokat a végpontra. Csak adatkezelési tájékoztató mellett kapcsold be.
+
+### Lokalizáció
+
+A Studio szövegei a `src/messages/hu.json` és `en.json` fájl `studio` névterében vannak
+(magyarul magázó, „Ön” megszólítással), a fejlesztői főoldal belépői a `paths`
+névtérben. A referenciák és szolgáltatások szövegei az adatfájlokban, `{ hu, en }`
+formában szerepelnek.
+
+### SEO
+
+Minden Studio-oldalnak saját címe, leírása, canonical és hreflang címe, valamint Open
+Graph-adatai vannak (`src/lib/studio-seo.ts`); a referenciaoldalak megosztási képe a
+borítókép. A sitemap csak a publikált referenciákat tartalmazza; `STUDIO_INDEXABLE=false`
+esetén a teljes Studio `noindex`.
+
 ## Deploy Vercelre
 
 1. Töltsd fel a repositoryt GitHubra.
 2. A Vercelen: **Add New → Project**, majd válaszd ki a repositoryt. A Next.js
    beállításokat a Vercel automatikusan felismeri; build parancs: `npm run build`.
 3. Állítsd be a környezeti változót: `NEXT_PUBLIC_SITE_URL=https://<domain>`
-   (canonical, hreflang, sitemap és Open Graph ezt használja).
+   (canonical, hreflang, sitemap és Open Graph ezt használja). A Web Studio
+   beállításai (`STUDIO_*`, lásd [Publikálási beállítások](#publikálási-beállítások))
+   szintén itt adhatók meg; ha nincsenek megadva, a `src/config/studio.ts`
+   alapértékei érvényesek.
 4. Deploy. Saját domain a projekt **Settings → Domains** menüpontjában adható meg;
    utána frissítsd a `NEXT_PUBLIC_SITE_URL` értékét és deployolj újra.
 
 ## Tesztek futtatása
 
 ```bash
-npm run build
+npm run build:e2e                 # három buildváltozat (lásd lent)
 npx playwright install chromium   # első alkalommal
 npm run test:e2e
 ```
 
-A Playwright saját maga indítja a lefordított oldalt a 3200-as porton. Telepített
+A `build:e2e` három, egymás mellett futtatható buildet készít, a Playwright pedig
+mindhármat elindítja:
+
+| Port | Build | Mappa | Mit tesztel |
+| --- | --- | --- | --- |
+| 3200 | `npm run build` | `.next` | a valódi production oldal (üres Studio-katalógus) |
+| 3201 | `npm run build:fixtures` | `.next-fixtures` | Studio izolált tesztreferenciákkal (`STUDIO_FIXTURES=1`) |
+| 3202 | `npm run build:disabled` | `.next-disabled` | kikapcsolt Studio (`STUDIO_ENABLED=false`) |
+
+A tesztreferenciák (`e2e/fixtures/studio`) csak a 3201-es változatban léteznek: a
+generátor ilyenkor egy gitignore-olt fájlba (`src/content/studio/fixtures.generated.ts`)
+és mappába (`public/studio/__fixtures__`) teszi őket, a normál build pedig mindkettőt
+kiüríti – a production oldalra nem kerülhetnek ki. Telepített
 Chrome is használható a letöltött böngésző helyett:
 
 ```bash
@@ -192,6 +402,16 @@ linkeket, a nyelvváltást, a canonical/hreflang beállításokat, a projektszű
 keresést, a dinamikus projektoldalakat és a szakaszok automatikus elhagyását, a
 képgalériát billentyűzettel, a mobilmenüt és a vízszintes görgetés hiányát, valamint
 axe-core akadálymentességi vizsgálatot (WCAG 2.1 AA, súlyos és kritikus hibák).
+
+A Web Studio tesztjei (`e2e/studio*.spec.ts`): a Studio be- és kikapcsolása, navigáció a
+két felület között, üres katalógus és üres kiemelt lista, publikált tesztreferencia
+megjelenítése, vázlat és archivált referencia elrejtése (közvetlen URL-en 404),
+ismeretlen slugok, az adatvalidáció (`studio-validation.spec.ts`, böngésző nélkül), a
+dinamikus referenciaoldal és az opcionális szakaszok elhagyása, a feltételes élő link,
+a galéria (billentyűzet, érintéses lapozás, fókusz-visszaadás), a szolgáltatások és a
+kapcsolatfelvétel, a nyelvváltás, a Studio mobilmenüje és mobil elrendezése,
+akadálymentesség (WCAG 2.2 AA szabálykészlettel is), csökkentett mozgás, a sitemap
+publikálási szabályai, valamint az Engineering felület regressziós ellenőrzése.
 
 A GitHub Actions (`.github/workflows/ci.yml`) minden pushnál és pull requestnél
 lefuttatja a típusellenőrzést, a lintet, a buildet és a Playwright-teszteket.
@@ -208,3 +428,7 @@ A nyilvános oldalon nem jelennek meg üres mezők, de a teljes profilhoz ezek k
   megosztható képernyőképek (`src/content/projects/muszakiworld.ts`).
 - **Hozzájárulások:** a StockFlow és a LogScope `contributions` mezője.
 - **Közös e-mail-cím:** `contactEmail` a `src/config/site.ts` fájlban.
+- **Web Studio-referenciák:** még egy sincs (lásd
+  [Új referencia hozzáadása](#új-referencia-hozzáadása)).
+- **Web Studio üzleti elérhetősége:** `STUDIO_CONTACT_EMAIL` és – ha lesz űrlapkezelő –
+  `STUDIO_FORM_ENDPOINT` (lásd [Kapcsolatfelvétel](#kapcsolatfelvétel)).

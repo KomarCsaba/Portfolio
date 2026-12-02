@@ -1,0 +1,216 @@
+/*
+ * Web Studio – hatókörre korlátozott designrendszer.
+ * ----------------------------------------------------
+ * Csak a .studio-scope elemen belül érvényes (src/app/[locale]/studio/layout.tsx).
+ * Az Engineering felület globális tokenjei (globals.css) érintetlenek maradnak.
+ *
+ * Megközelítés: a hatókörön belül az alaptokeneket (fg, muted, line, accent, canvas)
+ * a világos palettára állítjuk, így az újrahasznált közös komponensek (nyelvváltó,
+ * gombok, Reveal) automatikusan a Studio arculatát követik.
+ */
+
+.studio-scope {
+  --color-canvas: var(--color-studio-bg);
+  --color-surface: var(--color-studio-bg-2);
+  --color-surface-2: var(--color-studio-bg-2);
+  --color-surface-3: var(--color-studio-line);
+  --color-line: var(--color-studio-line);
+  --color-line-strong: #b9b5aa;
+  --color-fg: var(--color-studio-ink);
+  --color-muted: var(--color-studio-muted);
+  --color-subtle: var(--color-studio-muted);
+  --color-accent: var(--color-studio-accent);
+  --color-accent-soft: rgb(148 116 69 / 0.12);
+
+  /* A display betű változóját a Studio layout ezen az elemen definiálja, ezért itt kell feloldani. */
+  --font-display: var(--font-studio-display), "Times New Roman", Georgia, serif;
+
+  color-scheme: light;
+  background-color: var(--color-studio-bg);
+  color: var(--color-studio-ink);
+  font-feature-settings: "ss01", "cv11";
+}
+
+/* Sötét kiemelőszakasz a Studión belül: a tokenek ismét világos szöveget adnak. */
+.studio-scope .studio-dark {
+  --color-canvas: var(--color-studio-dark);
+  --color-fg: #f4f2ed;
+  --color-muted: #b8b5ad;
+  --color-subtle: #a19e96;
+  --color-line: rgb(244 242 237 / 0.14);
+  --color-line-strong: rgb(244 242 237 / 0.3);
+  /* Sötét háttéren világosabb akcentus a kontraszt miatt. */
+  --color-accent: #c9a674;
+  background-color: var(--color-studio-dark);
+  color: #f4f2ed;
+}
+
+.studio-scope ::selection {
+  background: var(--color-studio-ink);
+  color: var(--color-studio-bg);
+}
+
+.studio-scope :focus-visible {
+  outline: 2px solid var(--color-studio-ink);
+  outline-offset: 3px;
+}
+
+.studio-scope .studio-dark :focus-visible {
+  outline-color: #f4f2ed;
+}
+
+/* Editorial címsorok: nagy méret, szoros sorköz, a display betűtípussal. */
+.studio-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+  text-wrap: balance;
+  /* Hosszú magyar összetett szavak (pl. „Webshopfejlesztés”) mobilon se lógjanak ki. */
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+/* Kis, nagybetűs szakaszjelölő számozással (pl. „01 — Szolgáltatások”). */
+.studio-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.studio-lead {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--color-muted);
+}
+
+@media (min-width: 768px) {
+  .studio-lead {
+    font-size: 1.25rem;
+  }
+}
+
+/* Aláhúzás, amely hoverre balról jobbra kitöltődik. */
+.studio-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.45s var(--ease-out-soft);
+}
+
+.studio-link:hover,
+.studio-link:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* Gombok: szögletes, finom, a márka karakteréhez illő. */
+.studio-button {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  border: 1px solid var(--color-fg);
+  padding: 0 1.375rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition:
+    background-color 0.3s var(--ease-out-soft),
+    color 0.3s var(--ease-out-soft);
+}
+
+.studio-button[data-variant="solid"] {
+  background-color: var(--color-fg);
+  color: var(--color-canvas);
+}
+
+.studio-button[data-variant="solid"]:hover {
+  background-color: transparent;
+  color: var(--color-fg);
+}
+
+.studio-button[data-variant="outline"]:hover {
+  background-color: var(--color-fg);
+  color: var(--color-canvas);
+}
+
+/* Geometrikus háttérelemek a hero-ban (képek nélküli vizuális kompozíció). */
+.studio-geometry-line {
+  stroke: var(--color-studio-line);
+}
+
+/* Szakaszonkénti belépő animáció: maszkolt felfedés alulról. */
+.studio-mask-in {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.9s var(--ease-out-soft);
+}
+
+[data-visible] .studio-mask-in,
+.studio-mask-in[data-visible] {
+  clip-path: inset(0 0 0 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-mask-in {
+    clip-path: none;
+  }
+
+  .studio-link {
+    transition: none;
+  }
+}
+
+/* A Studio oldalain a dokumentum háttere is világos (túlgörgetéskor sem villan be a sötét alap). */
+:root:has(.studio-scope) {
+  color-scheme: light;
+}
+
+:root:has(.studio-scope) body {
+  background-color: var(--color-studio-bg);
+}
+
+/* Hero: a címsor sorai alulról, maszk mögül lépnek be (csak transform – azonnal LCP-képes). */
+@keyframes studio-line-in {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.studio-line-in {
+  animation: studio-line-in 1s var(--ease-out-soft) both;
+}
+
+/* Geometria: a vonalak „megrajzolódnak”, a kitöltött blokk felülről felfedődik. */
+@keyframes studio-draw {
+  from {
+    stroke-dashoffset: 1300;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.studio-draw {
+  stroke-dasharray: 1300;
+  animation: studio-draw 2.2s var(--ease-out-soft) 0.3s both;
+}
+
+@keyframes studio-block-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.studio-block-in {
+  animation: studio-block-in 1.1s var(--ease-out-soft) 0.6s both;
+}

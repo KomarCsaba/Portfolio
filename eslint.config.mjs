@@ -9,6 +9,11 @@ const eslintConfig = defineConfig([
   globalIgnores([
     // Az eslint-config-next alapértelmezett kizárásai:
     ".next/**",
+    // A tesztváltozatok buildjei (scripts/build-variant.mjs):
+    ".next-fixtures/**",
+    ".next-disabled/**",
+    "playwright-report/**",
+    "test-results/**",
     "out/**",
     "build/**",
     "next-env.d.ts",

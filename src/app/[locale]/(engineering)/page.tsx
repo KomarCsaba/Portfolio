@@ -4,6 +4,7 @@ import type { Locale } from "@/types/content";
 import { buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/config/site";
 import { Hero } from "@/components/sections/hero";
+import { PathsSection } from "@/components/sections/paths-section";
 import { FeaturedProjects } from "@/components/sections/featured-projects";
 import { Principles } from "@/components/sections/principles";
 import { DevelopersSection } from "@/components/sections/developers-section";
@@ -29,6 +30,7 @@ export default async function HomePage({ params }: Props) {
   return (
     <>
       <Hero />
+      <PathsSection />
       <FeaturedProjects />
       <Principles />
       <DevelopersSection />

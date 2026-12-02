@@ -21,8 +21,25 @@
   --color-accent-soft: rgb(233 169 72 / 0.12);
   --color-ok: #7fbf8e;
 
+  /*
+   * Web Studio – világos, editorial paletta. Ezek a tokenek csak utility-osztályokat
+   * hoznak létre (pl. bg-studio-bg); a Studio felületen kívül semmit nem változtatnak.
+   * A Studio-hatókör (src/styles/studio.css) a fenti alaptokeneket is átdefiniálja.
+   */
+  --color-studio-bg: #f4f2ed;
+  --color-studio-bg-2: #e8e5de;
+  --color-studio-ink: #171717;
+  --color-studio-muted: #666660;
+  --color-studio-line: #d7d4cc;
+  --color-studio-dark: #101010;
+  /* Díszítő akcentus (vonalak, nagy betűméret, fókusz). */
+  --color-studio-accent: #947445;
+  /* Kis betűmérethez sötétebb árnyalat a WCAG AA kontraszt miatt. */
+  --color-studio-accent-ink: #6f5530;
+
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-display: var(--font-studio-display), "Times New Roman", Georgia, serif;
 
   --radius-sm: 4px;
   --radius-md: 6px;

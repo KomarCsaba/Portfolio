@@ -13,7 +13,7 @@
   "nav": {
     "primary": "Main navigation",
     "home": "Home",
-    "projects": "Projects",
+    "projects": "Software projects",
     "developers": "Developers",
     "about": "About",
     "contact": "Contact",
@@ -21,7 +21,8 @@
     "closeMenu": "Close menu",
     "language": "Language",
     "switchTo": "Switch to Hungarian",
-    "skip": "Skip to content"
+    "skip": "Skip to content",
+    "studio": "Web Studio"
   },
   "hero": {
     "eyebrow": "Software development",
@@ -199,5 +200,290 @@
     "title": "This page does not exist.",
     "body": "The link may be outdated, or there may be a typo in the address.",
     "home": "Back to home"
+  },
+  "paths": {
+    "eyebrow": "Two directions",
+    "title": "Engineering and web design from one team",
+    "engineering": {
+      "label": "Engineering",
+      "title": "Software development",
+      "body": "Backend systems, business applications, databases and complex software development projects.",
+      "cta": "Software projects"
+    },
+    "studio": {
+      "label": "Web Studio",
+      "title": "Web design and websites",
+      "body": "Custom websites, web design, online stores and modern digital experiences.",
+      "cta": "Web Studio"
+    },
+    "featured": "Selected Studio work"
+  },
+  "studio": {
+    "nav": {
+      "primary": "Studio navigation",
+      "home": "Studio",
+      "work": "Work",
+      "services": "Services",
+      "contact": "Contact",
+      "engineering": "Engineering portfolio",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu",
+      "brandHome": "Studio home"
+    },
+    "meta": {
+      "homeTitle": "Websites worth remembering",
+      "homeDescription": "We design and build distinctive websites and digital experiences tailored to your business, identity and goals.",
+      "workTitle": "Work",
+      "workDescription": "Web Studio references: custom websites, online stores and digital experiences.",
+      "servicesTitle": "Services",
+      "servicesDescription": "Custom business websites, web design, online stores, interactive experiences, redesigns and maintenance.",
+      "contactTitle": "Contact",
+      "contactDescription": "Tell us what kind of website you need – we'll put together a first project brief."
+    },
+    "hero": {
+      "eyebrow": "Web design and development",
+      "title": "Websites worth remembering.",
+      "lead": "We design and build distinctive websites and digital experiences tailored to your business, identity and goals.",
+      "contactCta": "Tell us about your project",
+      "workCta": "Our work",
+      "servicesCta": "Services",
+      "facts": [
+        "Custom design instead of templates",
+        "Hungarian and English websites",
+        "Built mobile-first"
+      ]
+    },
+    "selectedWork": {
+      "eyebrow": "Work",
+      "title": "Selected work",
+      "viewAll": "All work",
+      "open": "{title} – open reference"
+    },
+    "servicesSection": {
+      "eyebrow": "Services",
+      "title": "How we can help",
+      "lead": "From design and development to maintaining the finished website – we take on as much as your business needs.",
+      "more": "Services in detail"
+    },
+    "process": {
+      "eyebrow": "Process",
+      "title": "How we work",
+      "lead": "Every project is different, but our collaboration follows the same four steps. Scheduling and costs are agreed together after the discovery phase.",
+      "steps": [
+        {
+          "title": "Discovery",
+          "body": "We get to know your business, your audience and the goals of the website, and agree on the features it needs."
+        },
+        {
+          "title": "Design and planning",
+          "body": "We design the page structure and the visual direction, and review the designs with you before development starts."
+        },
+        {
+          "title": "Development and testing",
+          "body": "We build the website and check how it works on desktop, on mobile and across different browsers."
+        },
+        {
+          "title": "Launch",
+          "body": "We put the website live, hand over the necessary access and, if you wish, help with ongoing maintenance."
+        }
+      ]
+    },
+    "team": {
+      "eyebrow": "About",
+      "title": "Two developers, one team",
+      "lead": "The Studio is run by the same two developers who build our software projects – so the websites don't just look good, they also work reliably.",
+      "profile": "{name}'s developer profile",
+      "portfolio": "View the engineering portfolio"
+    },
+    "closing": {
+      "eyebrow": "Contact",
+      "title": "Let's build your next website.",
+      "body": "Tell us briefly what kind of website or online store you need, and we'll agree on the next steps.",
+      "cta": "Get in touch"
+    },
+    "work": {
+      "eyebrow": "Work",
+      "title": "Our work",
+      "lead": "Custom websites, online stores and digital experiences – each with its own reference page.",
+      "emptyTitle": "Selected work is coming soon.",
+      "emptyBody": "We are preparing our references. In the meantime, we're happy to show you how we work and what we can take on.",
+      "emptyContact": "Get in touch",
+      "emptyBack": "Back to the Studio home page",
+      "count": "{count, plural, one {# reference} other {# references}}",
+      "filters": {
+        "label": "Filter references",
+        "industry": "Industry",
+        "type": "Website type",
+        "all": "All",
+        "clear": "Clear filters",
+        "none": "No reference matches these filters."
+      },
+      "live": "Live website",
+      "details": "Details"
+    },
+    "kind": {
+      "concept": "Concept project",
+      "own": "Own project",
+      "client": "Client project"
+    },
+    "websiteType": {
+      "corporate": "Business website",
+      "landing": "Landing page",
+      "webshop": "Online store",
+      "portfolio": "Portfolio",
+      "web-app": "Web application",
+      "redesign": "Redesign"
+    },
+    "project": {
+      "back": "All work",
+      "industry": "Industry",
+      "type": "Website type",
+      "kind": "Project type",
+      "updated": "Updated",
+      "openLive": "Visit website",
+      "liveVerified": "Availability checked: {date}",
+      "concept": {
+        "title": "Project concept",
+        "audience": "Target business",
+        "goal": "Purpose of the website",
+        "approach": "Design approach",
+        "needs": "Business needs addressed"
+      },
+      "identity": {
+        "title": "Visual identity",
+        "palette": "Colour palette",
+        "typography": "Typography",
+        "direction": "Design direction",
+        "imagery": "Imagery",
+        "copy": "Copy {hex}",
+        "copied": "Copied"
+      },
+      "views": {
+        "title": "Desktop and mobile views",
+        "desktop": "Desktop view",
+        "mobile": "Mobile view"
+      },
+      "features": "Key features",
+      "gallery": "Pages and details",
+      "technology": {
+        "title": "Technology",
+        "caseStudy": "Technical case study",
+        "github": "Source code"
+      },
+      "contact": {
+        "title": "Would you like a similar website for your business?",
+        "titleIndustry": "Would you like a similar website for your {industry} business?",
+        "body": "Tell us what you need – a reference makes it easier to agree on the direction together.",
+        "cta": "Request a quote"
+      },
+      "related": "Related work"
+    },
+    "gallery": {
+      "open": "Open image in full size: {title}",
+      "dialog": "Image gallery",
+      "close": "Close",
+      "previous": "Previous image",
+      "next": "Next image",
+      "position": "{current} / {total}",
+      "browser": "Browser window",
+      "phone": "Phone screen"
+    },
+    "services": {
+      "eyebrow": "Services",
+      "title": "Services",
+      "lead": "A plain-language overview of how we can help. Pricing is always prepared after the discovery phase, once we understand the specific task.",
+      "needs": "Typical business needs",
+      "capabilities": "Possible features",
+      "related": "Related work",
+      "cta": "Ask about this"
+    },
+    "contact": {
+      "eyebrow": "Contact",
+      "title": "Tell us about your project",
+      "lead": "The questions below help put together a first project brief. No field is mandatory, but more detail allows a more precise answer.",
+      "fieldsets": {
+        "business": "Your business",
+        "project": "The project",
+        "contact": "Contact details"
+      },
+      "fields": {
+        "company": "Business name",
+        "industry": "Industry",
+        "website": "Current website (if any)",
+        "projectType": "Project type",
+        "projectTypePlaceholder": "Choose…",
+        "features": "Features you need",
+        "budget": "Planned budget (optional)",
+        "timing": "Planned timing (optional)",
+        "description": "Short project description",
+        "name": "Contact name",
+        "email": "Email address",
+        "phone": "Phone number (optional)"
+      },
+      "featureOptions": {
+        "multilingual": "Multilingual content",
+        "contactForm": "Contact or quote request form",
+        "shop": "Selling products online",
+        "booking": "Appointment booking",
+        "blog": "News or blog",
+        "accounts": "User accounts",
+        "integrations": "Connecting external systems",
+        "content": "Editing content yourself"
+      },
+      "reference": "Referenced work: {title}",
+      "service": "Enquiry about: {title}",
+      "invalidEmail": "Please enter a valid email address.",
+      "invalidUrl": "Please enter a full web address (e.g. https://example.com).",
+      "summary": {
+        "title": "Your project brief",
+        "lead": "The brief is assembled in this browser – it is not sent or stored anywhere.",
+        "copy": "Copy brief",
+        "copied": "The brief has been copied to the clipboard.",
+        "copyFailed": "Copying failed – please select and copy the text manually.",
+        "empty": "Fill in at least one field to assemble the brief."
+      },
+      "unavailable": {
+        "title": "Online messaging is not available yet",
+        "body": "The Studio's business contact details will be added soon. Until then, you can copy the brief above and send it to the developers using the contact details on the contact page.",
+        "engineeringContact": "Developer contact details"
+      },
+      "send": {
+        "mailto": "Open in email app",
+        "submit": "Send message",
+        "sending": "Sending…",
+        "success": "Thank you, your message has arrived. We'll be in touch soon.",
+        "error": "The message could not be sent. Please try again, or copy the brief."
+      },
+      "summaryLabels": {
+        "heading": "Web development enquiry",
+        "company": "Business",
+        "industry": "Industry",
+        "website": "Current website",
+        "projectType": "Project type",
+        "features": "Features needed",
+        "budget": "Budget",
+        "timing": "Timing",
+        "description": "Description",
+        "name": "Contact",
+        "email": "Email",
+        "phone": "Phone",
+        "reference": "Referenced work",
+        "service": "Service"
+      }
+    },
+    "notFound": {
+      "eyebrow": "404",
+      "title": "This page could not be found.",
+      "body": "The reference or page you are looking for does not exist or is not public yet.",
+      "back": "Back to the Studio home page"
+    },
+    "footer": {
+      "tagline": "Custom websites and digital experiences, backed by solid engineering.",
+      "navigation": "Studio",
+      "engineering": "Our software projects live in the engineering portfolio.",
+      "rights": "© {year} {name}"
+    },
+    "skip": "Skip to content",
+    "updated": "Updated: {date}"
   }
 }

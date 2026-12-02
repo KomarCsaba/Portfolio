@@ -6,8 +6,6 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { siteConfig } from "@/config/site";
-import { SiteHeader } from "@/components/layout/site-header";
-import { SiteFooter } from "@/components/layout/site-footer";
 import "@/styles/globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin", "latin-ext"], display: "swap" });
@@ -50,7 +48,7 @@ export default async function LocaleLayout({
   // A kliensoldalra csak az interaktív komponensek által használt szövegek kerülnek.
   const messages = await getMessages();
   const clientMessages = Object.fromEntries(
-    (["nav", "projectsPage", "category", "status", "gallery"] as const).map((key) => [key, messages[key]]),
+    (["nav", "projectsPage", "category", "status", "gallery", "studio"] as const).map((key) => [key, messages[key]]),
   );
 
   return (
@@ -58,7 +56,7 @@ export default async function LocaleLayout({
       <body className="min-h-dvh">
         {/* JavaScript nélkül a görgetésre megjelenő tartalom azonnal látható. */}
         <noscript>
-          <style>{"[data-reveal]{opacity:1;transform:none}"}</style>
+          <style>{"[data-reveal]{opacity:1;transform:none}.studio-mask-in{clip-path:none}"}</style>
         </noscript>
         <a
           href="#main"
@@ -66,13 +64,9 @@ export default async function LocaleLayout({
         >
           {t("skip")}
         </a>
-        <NextIntlClientProvider messages={clientMessages}>
-          <SiteHeader />
-          <main id="main" tabIndex={-1} className="outline-none">
-            {children}
-          </main>
-          <SiteFooter />
-        </NextIntlClientProvider>
+        {/* A fejlécet, a <main> elemet és a láblécet a felületenkénti layoutok adják:
+            (engineering)/layout.tsx – fejlesztői portfólió, studio/layout.tsx – Web Studio. */}
+        <NextIntlClientProvider messages={clientMessages}>{children}</NextIntlClientProvider>
       </body>
     </html>
   );

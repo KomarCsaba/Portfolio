@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { siteConfig } from "@/config/site";
+import { studioConfig } from "@/config/studio";
 import { getDevelopers } from "@/lib/content";
 import { Container } from "@/components/ui/container";
 import { ExternalLink } from "@/components/ui/button";
@@ -24,6 +25,7 @@ export async function SiteFooter() {
             {(
               [
                 ["/projects", "projects"],
+                ...(studioConfig.showInNavigation ? ([["/studio", "studio"]] as const) : []),
                 ["/developers", "developers"],
                 ["/#about", "about"],
                 ["/contact", "contact"],

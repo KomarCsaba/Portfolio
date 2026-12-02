@@ -13,7 +13,7 @@
   "nav": {
     "primary": "Fő navigáció",
     "home": "Kezdőlap",
-    "projects": "Projektek",
+    "projects": "Szoftverprojektek",
     "developers": "Fejlesztők",
     "about": "Rólunk",
     "contact": "Kapcsolat",
@@ -21,7 +21,8 @@
     "closeMenu": "Menü bezárása",
     "language": "Nyelv",
     "switchTo": "Váltás angol nyelvre",
-    "skip": "Ugrás a tartalomhoz"
+    "skip": "Ugrás a tartalomhoz",
+    "studio": "Web Studio"
   },
   "hero": {
     "eyebrow": "Szoftverfejlesztés",
@@ -199,5 +200,290 @@
     "title": "Ez az oldal nem létezik.",
     "body": "Lehet, hogy a link elavult, vagy elírás történt a címben.",
     "home": "Vissza a kezdőlapra"
+  },
+  "paths": {
+    "eyebrow": "Két irány",
+    "title": "Fejlesztés és webdesign egy csapattól",
+    "engineering": {
+      "label": "Engineering",
+      "title": "Szoftverfejlesztés",
+      "body": "Backend rendszerek, vállalati alkalmazások, adatbázisok és összetett szoftverfejlesztési projektek.",
+      "cta": "Fejlesztői projektek"
+    },
+    "studio": {
+      "label": "Web Studio",
+      "title": "Webdesign és weboldalak",
+      "body": "Egyedi weboldalak, webdesign, webáruházak és modern digitális felületek.",
+      "cta": "Web Studio"
+    },
+    "featured": "Válogatott Studio-munkák"
+  },
+  "studio": {
+    "nav": {
+      "primary": "Studio navigáció",
+      "home": "Studio",
+      "work": "Munkáink",
+      "services": "Szolgáltatások",
+      "contact": "Kapcsolat",
+      "engineering": "Fejlesztői portfólió",
+      "openMenu": "Menü megnyitása",
+      "closeMenu": "Menü bezárása",
+      "brandHome": "Studio főoldal"
+    },
+    "meta": {
+      "homeTitle": "Weboldalak, amelyekre emlékeznek",
+      "homeDescription": "Egyedi weboldalakat és digitális felületeket tervezünk és fejlesztünk, a vállalkozások arculatához és üzleti céljaihoz igazodva.",
+      "workTitle": "Munkáink",
+      "workDescription": "A Web Studio referenciái: egyedi weboldalak, webáruházak és digitális felületek.",
+      "servicesTitle": "Szolgáltatások",
+      "servicesDescription": "Egyedi vállalati weboldalak, webdesign, webshopfejlesztés, interaktív felületek, újratervezés és karbantartás.",
+      "contactTitle": "Kapcsolatfelvétel",
+      "contactDescription": "Mondja el, milyen weboldalra van szüksége – összeállítjuk a projekt első leírását."
+    },
+    "hero": {
+      "eyebrow": "Webdesign és webfejlesztés",
+      "title": "Weboldalak, amelyekre emlékeznek.",
+      "lead": "Egyedi weboldalakat és digitális felületeket tervezünk és fejlesztünk, a vállalkozások arculatához és üzleti céljaihoz igazodva.",
+      "contactCta": "Beszéljünk a projektjéről",
+      "workCta": "Munkáink",
+      "servicesCta": "Szolgáltatások",
+      "facts": [
+        "Egyedi tervezés sablonok helyett",
+        "Magyar és angol nyelvű oldalak",
+        "Mobilra optimalizált megjelenés"
+      ]
+    },
+    "selectedWork": {
+      "eyebrow": "Referenciák",
+      "title": "Válogatott munkáink",
+      "viewAll": "Összes munka",
+      "open": "{title} – referencia megnyitása"
+    },
+    "servicesSection": {
+      "eyebrow": "Szolgáltatások",
+      "title": "Amiben segíteni tudunk",
+      "lead": "A tervezéstől a fejlesztésen át az elkészült weboldal karbantartásáig – annyit vállalunk, amennyire a vállalkozásnak szüksége van.",
+      "more": "A szolgáltatások részletesen"
+    },
+    "process": {
+      "eyebrow": "Munkafolyamat",
+      "title": "Hogyan dolgozunk",
+      "lead": "Minden projekt egyedi, a közös munka azonban ugyanarra a négy lépésre épül. A pontos ütemezést és a költségeket az igényfelmérés után, közösen határozzuk meg.",
+      "steps": [
+        {
+          "title": "Igényfelmérés",
+          "body": "Megismerjük a vállalkozást, a célközönséget és a weboldal céljait, és tisztázzuk a szükséges funkciókat."
+        },
+        {
+          "title": "Design és tervezés",
+          "body": "Megtervezzük az oldalszerkezetet és a vizuális irányt, és a terveket egyeztetjük, mielőtt a fejlesztés elkezdődik."
+        },
+        {
+          "title": "Fejlesztés és tesztelés",
+          "body": "Elkészítjük a weboldalt, és asztali gépen, mobilon és különböző böngészőkben is ellenőrizzük a működését."
+        },
+        {
+          "title": "Átadás",
+          "body": "Élesítjük a weboldalt, átadjuk a szükséges hozzáféréseket, és igény szerint a további karbantartásban is segítünk."
+        }
+      ]
+    },
+    "team": {
+      "eyebrow": "Bemutatkozás",
+      "title": "Két fejlesztő, egy csapat",
+      "lead": "A Studio mögött ugyanaz a két fejlesztő áll, aki a szoftverfejlesztési projektjeinket is készíti: a weboldalak így nemcsak jól néznek ki, hanem megbízhatóan is működnek.",
+      "profile": "{name} fejlesztői profilja",
+      "portfolio": "A fejlesztői portfólió megtekintése"
+    },
+    "closing": {
+      "eyebrow": "Kapcsolat",
+      "title": "Építsük meg a következő weboldalát.",
+      "body": "Írja le röviden, milyen weboldalra vagy webáruházra van szüksége, és egyeztetjük a következő lépéseket.",
+      "cta": "Kapcsolatfelvétel"
+    },
+    "work": {
+      "eyebrow": "Munkáink",
+      "title": "Munkáink",
+      "lead": "Egyedi weboldalak, webáruházak és digitális felületek – mindegyik saját referenciaoldallal.",
+      "emptyTitle": "Válogatott munkáink hamarosan elérhetők.",
+      "emptyBody": "A referenciák feltöltése folyamatban van. Addig is szívesen bemutatjuk, hogyan dolgozunk, és mit tudunk vállalni.",
+      "emptyContact": "Kapcsolatfelvétel",
+      "emptyBack": "Vissza a Studio főoldalára",
+      "count": "{count, plural, one {# referencia} other {# referencia}}",
+      "filters": {
+        "label": "Referenciák szűrése",
+        "industry": "Iparág",
+        "type": "Weboldaltípus",
+        "all": "Mind",
+        "clear": "Szűrők törlése",
+        "none": "Nincs a szűrésnek megfelelő referencia."
+      },
+      "live": "Élő weboldal",
+      "details": "Részletek"
+    },
+    "kind": {
+      "concept": "Koncepcióprojekt",
+      "own": "Saját projekt",
+      "client": "Ügyfélprojekt"
+    },
+    "websiteType": {
+      "corporate": "Vállalati weboldal",
+      "landing": "Bemutatkozó oldal",
+      "webshop": "Webáruház",
+      "portfolio": "Portfólió",
+      "web-app": "Webes alkalmazás",
+      "redesign": "Újratervezés"
+    },
+    "project": {
+      "back": "Összes munka",
+      "industry": "Iparág",
+      "type": "Weboldaltípus",
+      "kind": "Projekt jellege",
+      "updated": "Frissítve",
+      "openLive": "Weboldal megnyitása",
+      "liveVerified": "Elérhetőség ellenőrizve: {date}",
+      "concept": {
+        "title": "Projektkoncepció",
+        "audience": "Megcélzott vállalkozás",
+        "goal": "A weboldal célja",
+        "approach": "Designmegközelítés",
+        "needs": "Megoldott üzleti igények"
+      },
+      "identity": {
+        "title": "Vizuális identitás",
+        "palette": "Színpaletta",
+        "typography": "Tipográfia",
+        "direction": "Designirány",
+        "imagery": "Képi világ",
+        "copy": "{hex} másolása",
+        "copied": "Másolva"
+      },
+      "views": {
+        "title": "Asztali és mobilos nézetek",
+        "desktop": "Asztali nézet",
+        "mobile": "Mobilos nézet"
+      },
+      "features": "Fő funkciók",
+      "gallery": "Aloldalak és részletek",
+      "technology": {
+        "title": "Technológia",
+        "caseStudy": "Technikai esettanulmány",
+        "github": "Forráskód"
+      },
+      "contact": {
+        "title": "Hasonló weboldalt szeretne vállalkozása számára?",
+        "titleIndustry": "Hasonló weboldalt szeretne a(z) {industry} területén működő vállalkozása számára?",
+        "body": "Mondja el, mire van szüksége – a referencia alapján könnyebb közösen meghatározni az irányt.",
+        "cta": "Ajánlatkérés"
+      },
+      "related": "Kapcsolódó munkák"
+    },
+    "gallery": {
+      "open": "Kép megnyitása nagyban: {title}",
+      "dialog": "Képgaléria",
+      "close": "Bezárás",
+      "previous": "Előző kép",
+      "next": "Következő kép",
+      "position": "{current} / {total}",
+      "browser": "Böngészőablak",
+      "phone": "Telefonkijelző"
+    },
+    "services": {
+      "eyebrow": "Szolgáltatások",
+      "title": "Szolgáltatások",
+      "lead": "Közérthetően arról, miben tudunk segíteni. Az árazás minden esetben az igényfelmérés után, a konkrét feladat ismeretében készül.",
+      "needs": "Tipikus üzleti igények",
+      "capabilities": "Lehetséges funkciók",
+      "related": "Kapcsolódó referenciák",
+      "cta": "Érdeklődöm erről"
+    },
+    "contact": {
+      "eyebrow": "Kapcsolatfelvétel",
+      "title": "Meséljen a projektjéről",
+      "lead": "Az alábbi kérdések segítenek összeállítani a projekt első leírását. Egyik mező sem kötelező, a több információ azonban pontosabb választ tesz lehetővé.",
+      "fieldsets": {
+        "business": "A vállalkozás",
+        "project": "A projekt",
+        "contact": "Kapcsolattartás"
+      },
+      "fields": {
+        "company": "Vállalkozás neve",
+        "industry": "Iparág",
+        "website": "Meglévő weboldal (ha van)",
+        "projectType": "Projekt típusa",
+        "projectTypePlaceholder": "Válasszon…",
+        "features": "Igényelt funkciók",
+        "budget": "Tervezett költségkeret (opcionális)",
+        "timing": "Tervezett időzítés (opcionális)",
+        "description": "A projekt rövid leírása",
+        "name": "Kapcsolattartó neve",
+        "email": "E-mail-cím",
+        "phone": "Telefonszám (opcionális)"
+      },
+      "featureOptions": {
+        "multilingual": "Többnyelvű tartalom",
+        "contactForm": "Kapcsolatfelvételi vagy ajánlatkérő űrlap",
+        "shop": "Online termékértékesítés",
+        "booking": "Időpontfoglalás",
+        "blog": "Hírek vagy blog",
+        "accounts": "Felhasználói fiókok",
+        "integrations": "Külső rendszerek bekötése",
+        "content": "Saját tartalomszerkesztés"
+      },
+      "reference": "Hivatkozott referencia: {title}",
+      "service": "Érdeklődés a következő szolgáltatás iránt: {title}",
+      "invalidEmail": "Kérjük, érvényes e-mail-címet adjon meg.",
+      "invalidUrl": "Kérjük, teljes webcímet adjon meg (pl. https://pelda.hu).",
+      "summary": {
+        "title": "Az összeállított projektleírás",
+        "lead": "A leírás ebben a böngészőben készül – nem kerül elküldésre és nem tárolódik sehol.",
+        "copy": "Leírás másolása",
+        "copied": "A leírás a vágólapra került.",
+        "copyFailed": "A másolás nem sikerült – jelölje ki és másolja a szöveget kézzel.",
+        "empty": "Töltsön ki legalább egy mezőt a leírás összeállításához."
+      },
+      "unavailable": {
+        "title": "Az online üzenetküldés még nem érhető el",
+        "body": "A Studio üzleti elérhetősége hamarosan felkerül. Addig a fenti leírást kimásolhatja, és elküldheti a fejlesztőknek a kapcsolat oldalon szereplő elérhetőségeken.",
+        "engineeringContact": "A fejlesztők elérhetőségei"
+      },
+      "send": {
+        "mailto": "Megnyitás levelezőprogramban",
+        "submit": "Üzenet küldése",
+        "sending": "Küldés…",
+        "success": "Köszönjük, az üzenet megérkezett. Hamarosan jelentkezünk.",
+        "error": "Az üzenetet nem sikerült elküldeni. Kérjük, próbálja újra, vagy másolja ki a leírást."
+      },
+      "summaryLabels": {
+        "heading": "Webfejlesztési érdeklődés",
+        "company": "Vállalkozás",
+        "industry": "Iparág",
+        "website": "Meglévő weboldal",
+        "projectType": "Projekt típusa",
+        "features": "Igényelt funkciók",
+        "budget": "Költségkeret",
+        "timing": "Időzítés",
+        "description": "Leírás",
+        "name": "Kapcsolattartó",
+        "email": "E-mail",
+        "phone": "Telefon",
+        "reference": "Hivatkozott referencia",
+        "service": "Szolgáltatás"
+      }
+    },
+    "notFound": {
+      "eyebrow": "404",
+      "title": "Ez az oldal nem található.",
+      "body": "A keresett referencia vagy oldal nem létezik, vagy még nem publikus.",
+      "back": "Vissza a Studio főoldalára"
+    },
+    "footer": {
+      "tagline": "Egyedi weboldalak és digitális felületek, megbízható műszaki háttérrel.",
+      "navigation": "Studio",
+      "engineering": "Szoftverfejlesztési projektjeink a fejlesztői portfólióban.",
+      "rights": "© {year} {name}"
+    },
+    "skip": "Ugrás a tartalomhoz",
+    "updated": "Frissítve: {date}"
   }
 }

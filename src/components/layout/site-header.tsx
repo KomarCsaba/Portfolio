@@ -8,14 +8,20 @@ import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { LocaleSwitcher } from "./locale-switcher";
 
-const navItems = [
+const allNavItems = [
   { href: "/projects", key: "projects" },
+  { href: "/studio", key: "studio" },
   { href: "/developers", key: "developers" },
   { href: "/#about", key: "about" },
   { href: "/contact", key: "contact" },
 ] as const;
 
-export function SiteHeader() {
+/**
+ * A fejlesztői portfólió fejléce. A Web Studio linkje csak akkor jelenik meg, ha a
+ * szerveroldali konfiguráció engedi (showStudio) – a studioConfig kliensen nem olvasható.
+ */
+export function SiteHeader({ showStudio = false }: { showStudio?: boolean }) {
+  const navItems = allNavItems.filter((item) => item.key !== "studio" || showStudio);
   const t = useTranslations("nav");
   const pathname = usePathname();
   const [open, setOpen] = useState(false);

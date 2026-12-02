@@ -11,3 +11,9 @@ next-env.d.ts
 .env*.local
 .vercel
 .DS_Store
+
+# Studio-tesztfixture-ök (csak STUDIO_FIXTURES=1 builddel jönnek létre)
+src/content/studio/fixtures.generated.ts
+public/studio/__fixtures__/
+.next-fixtures/
+.next-disabled/
