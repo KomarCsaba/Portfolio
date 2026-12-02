@@ -2,7 +2,7 @@ import type { StudioImage, StudioProject } from "@/types/studio";
 
 // NOVAMED Clinic – fiktív magánklinika weboldala (koncepcióprojekt, Csaba saját munkája).
 // Forrás: github.com/KomarCsaba/NovamedClinic (README) és az élő oldal.
-// Képernyőképek: az élő oldalról készültek 2026-12-02-án (desktop 1440×900, mobil 390×844 @2x).
+// Képernyőképek: az élő oldalról készültek 2026-12-02-án (a hero mobiljavítása után) (desktop 1440×900, mobil 390×844 @2x).
 
 const dir = "/studio/projects/novamed-clinic";
 const image = (name: string, width: number, height: number, alt: StudioImage["alt"], extra: Partial<StudioImage> = {}): StudioImage => ({
@@ -42,7 +42,7 @@ const novamedClinic: StudioProject = {
     image(
       "home-full",
       1440,
-      8710,
+      8663,
       { hu: "A kezdőlap teljes hosszában, asztali nézetben", en: "The full-length home page on desktop" },
       { caption: { hu: "Kezdőlap – teljes oldal", en: "Home page – full length" }, fullPage: true },
     ),
@@ -69,6 +69,13 @@ const novamedClinic: StudioProject = {
     ),
   ],
   mobileImages: [
+    image(
+      "mobile-home",
+      780,
+      1688,
+      { hu: "A kezdőlap mobilon: címsor, bevezető és időpontfoglalás gomb", en: "The home page on mobile: headline, introduction and booking button" },
+      { caption: { hu: "Kezdőlap mobilon", en: "Home page on mobile" } },
+    ),
     image(
       "mobile-appointments",
       780,
