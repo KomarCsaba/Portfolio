@@ -188,10 +188,11 @@ webdesignt és webáruházakat mutat be vállalkozásoknak. Ugyanabban az alkalm
 mint a fejlesztői portfólió, de saját layouttal, navigációval, színvilággal és
 tipográfiával.
 
-> **Referenciák:** jelenleg három publikált koncepcióprojekt van: a
+> **Referenciák:** jelenleg négy publikált koncepcióprojekt van: a
 > [NOVAMED Clinic](https://novamed-clinic-xi.vercel.app/hu) (`src/content/studio/projects/novamed-clinic.ts`),
-> az [AUREL Estates](https://aurelestates.vercel.app/hu) (`src/content/studio/projects/aurel-estates.ts`)
-> és a [FORGE Engineering](https://forge-engineering-seven.vercel.app/hu) (`src/content/studio/projects/forge-engineering.ts`). Az oldal referenciák
+> az [AUREL Estates](https://aurelestates.vercel.app/hu) (`src/content/studio/projects/aurel-estates.ts`),
+> a [FORGE Engineering](https://forge-engineering-seven.vercel.app/hu) (`src/content/studio/projects/forge-engineering.ts`)
+> és a [NOIR](https://noir-lyart-seven.vercel.app/hu/) (`src/content/studio/projects/noir.ts`). Az oldal referenciák
 > nélkül is teljes értékű: üres katalógusnál a „Munkáink” oldal kulturált üres állapotot
 > mutat, a kiemelt munkák szakasz pedig nem jelenik meg (ezt külön buildváltozat teszteli).
 

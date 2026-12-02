@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useState, type FormEvent } from "react";
+import { useId, useMemo, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Check, Copy, Mail } from "lucide-react";
@@ -73,6 +73,7 @@ export function StudioContactForm({
   const t = useTranslations("studio.contact");
   const searchParams = useSearchParams();
   const formId = useId();
+  const sending = useRef(false);
   const [state, setState] = useState<FormState>(empty);
   const [touched, setTouched] = useState<Partial<Record<keyof FormState, boolean>>>({});
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
@@ -129,7 +130,8 @@ export function StudioContactForm({
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     setTouched({ email: true, website: true });
-    if (!formEndpoint || !summary || errors.email || errors.website) return;
+    if (sending.current || !formEndpoint || !summary || errors.email || errors.website) return;
+    sending.current = true;
     setSendStatus("sending");
     try {
       const response = await fetch(formEndpoint, {
@@ -140,6 +142,8 @@ export function StudioContactForm({
       setSendStatus(response.ok ? "sent" : "error");
     } catch {
       setSendStatus("error");
+    } finally {
+      sending.current = false;
     }
   };
 
@@ -156,7 +160,7 @@ export function StudioContactForm({
           </p>
         )}
 
-        <fieldset className="space-y-6">
+        <fieldset disabled={sendStatus === "sending"} className="space-y-6">
           <legend className="studio-eyebrow mb-6">01 — {t("fieldsets.business")}</legend>
           <div className="grid gap-6 sm:grid-cols-2">
             <label className={label}>
@@ -191,7 +195,7 @@ export function StudioContactForm({
           </label>
         </fieldset>
 
-        <fieldset className="space-y-6">
+        <fieldset disabled={sendStatus === "sending"} className="space-y-6">
           <legend className="studio-eyebrow mb-6">02 — {t("fieldsets.project")}</legend>
           <label className={label}>
             {t("fields.projectType")}
@@ -245,7 +249,7 @@ export function StudioContactForm({
           </label>
         </fieldset>
 
-        <fieldset className="space-y-6">
+        <fieldset disabled={sendStatus === "sending"} className="space-y-6">
           <legend className="studio-eyebrow mb-6">03 — {t("fieldsets.contact")}</legend>
           <label className={label}>
             {t("fields.name")}

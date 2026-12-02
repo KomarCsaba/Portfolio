@@ -1,5 +1,7 @@
 "use client";
 
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
@@ -10,6 +12,19 @@ import { cn } from "@/lib/utils";
  * így például /hu/projects/stockflow → /en/projects/stockflow.
  */
 export function LocaleSwitcher({ className }: { className?: string }) {
+  return (
+    <Suspense fallback={<LocaleLinks className={className} query="" />}>
+      <LocaleLinksWithQuery className={className} />
+    </Suspense>
+  );
+}
+
+function LocaleLinksWithQuery({ className }: { className?: string }) {
+  const query = useSearchParams().toString();
+  return <LocaleLinks className={className} query={query} />;
+}
+
+function LocaleLinks({ className, query }: { className?: string; query: string }) {
   const locale = useLocale();
   const pathname = usePathname();
   const t = useTranslations("nav");
@@ -27,7 +42,7 @@ export function LocaleSwitcher({ className }: { className?: string }) {
               </span>
             )}
             <Link
-              href={pathname}
+              href={query ? `${pathname}?${query}` : pathname}
               locale={l}
               lang={l}
               hrefLang={l}

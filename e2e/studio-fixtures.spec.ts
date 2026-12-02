@@ -161,3 +161,32 @@ for (const path of ["/hu/studio", "/hu/studio/work", "/hu/studio/work/fixture-al
     expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
   });
 }
+
+test("függőben lévő kérés alatt zárolja az űrlapot, hiba után újrapróbálható", async ({ page }) => {
+  let release!: () => void;
+  const pending = new Promise<void>((resolve) => { release = resolve; });
+  let attempts = 0;
+  await page.route("**/api/test-brief", async (route) => {
+    attempts++;
+    await pending;
+    await route.fulfill({ status: attempts === 1 ? 503 : 200, body: "" });
+  });
+  await page.goto("/hu/studio/contact");
+  const description = page.locator('textarea[name="description"]');
+  const submit = page.locator('button[type="submit"]');
+  await description.fill("Első változat");
+  await submit.click();
+  try {
+    await expect.poll(() => attempts).toBe(1);
+    await expect(description).toBeDisabled();
+    await expect(submit).toBeDisabled();
+    await page.locator("form").evaluate((form: HTMLFormElement) => form.requestSubmit());
+  } finally {
+    release();
+  }
+  await expect(description).toBeEnabled();
+  await description.fill("Javított változat");
+  await submit.click();
+  await expect.poll(() => attempts).toBe(2);
+  await expect(submit).toBeEnabled();
+});

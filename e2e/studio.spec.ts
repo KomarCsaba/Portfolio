@@ -287,3 +287,13 @@ test("Studio: az ugrólink a tartalomra visz, a fejléc billentyűzettel bejárh
   await page.keyboard.press("Tab");
   await expect(page.getByRole("navigation", { name: "Studio navigáció" }).getByRole("link", { name: "Studio" })).toBeFocused();
 });
+
+test("nyelvváltáskor megmarad a referencia és a szolgáltatás", async ({ page }) => {
+  const query = "?project=noir&service=web-design";
+  await page.goto("/hu/studio/contact" + query);
+  const switcher = page.getByRole("link", { name: "Váltás angol nyelvre" });
+  await expect(switcher).toHaveAttribute("href", "/en/studio/contact" + query);
+  await switcher.click();
+  await expect(page).toHaveURL("/en/studio/contact" + query);
+  await expect(page.getByTestId("studio-brief")).toContainText("NOIR");
+});

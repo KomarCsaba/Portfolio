@@ -9,7 +9,7 @@
 import { spawnSync } from "node:child_process";
 
 export const variants = {
-  fixtures: { NEXT_DIST_DIR: ".next-fixtures", STUDIO_FIXTURES: "1" },
+  fixtures: { NEXT_DIST_DIR: ".next-fixtures", STUDIO_FIXTURES: "1", STUDIO_FORM_ENDPOINT: "/api/test-brief" },
   disabled: { NEXT_DIST_DIR: ".next-disabled", STUDIO_ENABLED: "false" },
   empty: { NEXT_DIST_DIR: ".next-empty", STUDIO_EMPTY_CATALOG: "1" },
 };

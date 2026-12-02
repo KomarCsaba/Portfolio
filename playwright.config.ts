@@ -71,7 +71,7 @@ export default defineConfig({
     ? undefined
     : [
         server(port),
-        server(fixturesPort, { NEXT_DIST_DIR: ".next-fixtures", STUDIO_FIXTURES: "1" }),
+        server(fixturesPort, { NEXT_DIST_DIR: ".next-fixtures", STUDIO_FIXTURES: "1", STUDIO_FORM_ENDPOINT: "/api/test-brief" }),
         server(disabledPort, { NEXT_DIST_DIR: ".next-disabled", STUDIO_ENABLED: "false" }),
         server(emptyPort, { NEXT_DIST_DIR: ".next-empty", STUDIO_EMPTY_CATALOG: "1" }),
       ],
