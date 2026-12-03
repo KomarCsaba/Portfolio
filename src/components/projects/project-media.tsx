@@ -34,7 +34,8 @@ export function ProjectMedia({
           height={img.height}
           alt={img.alt[locale]}
           sizes={sizes}
-          priority={priority}
+          loading={priority ? "eager" : undefined}
+          fetchPriority={priority ? "high" : undefined}
           className="h-auto w-full transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.015]"
         />
       </div>

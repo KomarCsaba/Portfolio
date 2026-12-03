@@ -46,7 +46,8 @@ export async function StudioProjectCard({
               height={project.coverImage.height}
               alt=""
               sizes={sizes}
-              priority={priority}
+              loading={priority ? "eager" : undefined}
+              fetchPriority={priority ? "high" : undefined}
               className={cn(
                 "h-auto w-full transition-transform duration-[1.2s] ease-[var(--ease-out-soft)] group-hover:scale-[1.025]",
                 size === "feature" ? "aspect-[16/9] object-cover object-top" : "aspect-[4/3] object-cover object-top",

@@ -33,7 +33,7 @@ export default async function DevelopersPage({ params }: Props) {
       <div className="mt-16 grid gap-16 md:grid-cols-2 md:gap-12">
         {developers.map((developer, i) => (
           <Reveal key={developer.id} delay={i * 0.08} className="h-full">
-            <DeveloperIntro developer={developer} index={i} />
+            <DeveloperIntro developer={developer} index={i} headingLevel={2} />
           </Reveal>
         ))}
       </div>

@@ -47,13 +47,19 @@ function LocaleLinks({ className, query }: { className?: string; query: string }
               lang={l}
               hrefLang={l}
               aria-current={active ? "true" : undefined}
-              aria-label={active ? undefined : t("switchTo")}
               className={cn(
                 "rounded-sm px-1 py-1 uppercase transition-colors",
                 active ? "text-fg" : "text-subtle hover:text-fg",
               )}
             >
               {l}
+              {/* A hozzáférhető név a látható „HU”/„EN” felirattal kezdődik (WCAG 2.5.3). */}
+              {!active && (
+                <span className="sr-only" lang={locale}>
+                  {" – "}
+                  {t("switchTo")}
+                </span>
+              )}
             </Link>
           </span>
         );

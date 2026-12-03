@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useRef, useState, type FormEvent } from "react";
+import { Suspense, useId, useMemo, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Check, Copy, Mail } from "lucide-react";
@@ -57,21 +57,40 @@ const isUrl = (value: string) => {
  * Ha egyik sincs megadva, nincs küldés gomb és sikerjelzés – a leírás csak másolható,
  * és semmilyen adat nem hagyja el a böngészőt.
  */
-export function StudioContactForm({
-  email,
-  formEndpoint,
-  projects,
-  services,
-  websiteTypes,
-}: {
+type FormProps = {
   email?: string;
   formEndpoint?: string;
   projects: { slug: string; title: string }[];
   services: { id: string; title: string }[];
   websiteTypes: { id: string; label: string }[];
-}) {
+};
+
+type Query = { get(name: string): string | null };
+const noQuery: Query = { get: () => null };
+
+export function StudioContactForm(props: FormProps) {
+  // A keresési paraméterek csak kliensoldalon olvashatók. A tartalék ugyanaz az űrlap
+  // előválasztás nélkül, így a statikus HTML-ben is benne van, és betöltéskor nem ugrik a lábléc.
+  return (
+    <Suspense fallback={<ContactForm {...props} searchParams={noQuery} />}>
+      <ContactFormWithQuery {...props} />
+    </Suspense>
+  );
+}
+
+function ContactFormWithQuery(props: FormProps) {
+  return <ContactForm {...props} searchParams={useSearchParams()} />;
+}
+
+function ContactForm({
+  email,
+  formEndpoint,
+  projects,
+  services,
+  websiteTypes,
+  searchParams,
+}: FormProps & { searchParams: Query }) {
   const t = useTranslations("studio.contact");
-  const searchParams = useSearchParams();
   const formId = useId();
   const sending = useRef(false);
   const [state, setState] = useState<FormState>(empty);

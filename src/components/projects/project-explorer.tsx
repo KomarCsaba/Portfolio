@@ -161,7 +161,7 @@ export function ProjectExplorer({ projects }: { projects: ExplorerProject[] }) {
 
       <ul className="relative mt-4">
         <AnimatePresence initial={false} mode="popLayout">
-          {results.map((project) => (
+          {results.map((project, i) => (
             <m.li
               key={project.slug}
               initial={{ opacity: 0 }}
@@ -170,7 +170,7 @@ export function ProjectExplorer({ projects }: { projects: ExplorerProject[] }) {
               transition={{ duration: 0.25, ease: "easeOut" }}
               className="border-b border-line"
             >
-              <ProjectRow project={project} />
+              <ProjectRow project={project} priority={i === 0} />
             </m.li>
           ))}
         </AnimatePresence>
@@ -181,7 +181,7 @@ export function ProjectExplorer({ projects }: { projects: ExplorerProject[] }) {
   );
 }
 
-function ProjectRow({ project }: { project: ExplorerProject }) {
+function ProjectRow({ project, priority }: { project: ExplorerProject; priority?: boolean }) {
   const t = useTranslations("projectsPage");
   const tc = useTranslations("category");
   const ts = useTranslations("status");
@@ -198,6 +198,8 @@ function ProjectRow({ project }: { project: ExplorerProject }) {
             alt={project.cover.alt}
             fill
             sizes="(min-width: 768px) 460px, 100vw"
+            loading={priority ? "eager" : undefined}
+            fetchPriority={priority ? "high" : undefined}
             className="object-cover object-top transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.03]"
           />
         ) : project.terminalPreview ? (

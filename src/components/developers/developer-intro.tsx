@@ -8,7 +8,17 @@ import { TechList } from "@/components/ui/tech-list";
 import { DeveloperLinks } from "./developer-links";
 
 /** Fejlesztő bemutatása a főoldalon és a /developers oldalon. */
-export function DeveloperIntro({ developer, index }: { developer: Developer; index: number }) {
+export function DeveloperIntro({
+  developer,
+  index,
+  headingLevel = 3,
+}: {
+  developer: Developer;
+  index: number;
+  /** A név címsorszintje: szakaszon belül h3, a /developers oldalon közvetlenül a h1 alatt h2. */
+  headingLevel?: 2 | 3;
+}) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
   const t = useTranslations("developersSection");
   const locale = useLocale() as Locale;
   const projects = getProjectsByDeveloper(developer.id);
@@ -20,7 +30,7 @@ export function DeveloperIntro({ developer, index }: { developer: Developer; ind
         <Avatar name={developer.name[locale]} src={developer.avatar} size={72} />
         <span className="font-mono text-xs text-subtle">{String(index + 1).padStart(2, "0")}</span>
       </div>
-      <h3 className="mt-8 text-3xl font-semibold">{developer.name[locale]}</h3>
+      <Heading className="mt-8 text-3xl font-semibold">{developer.name[locale]}</Heading>
       {developer.headline && <p className="mt-1 text-muted">{developer.headline[locale]}</p>}
       {developer.summary && <p className="prose-body mt-6 max-w-md">{developer.summary[locale]}</p>}
       {tech.length > 0 && <TechList ids={tech} className="mt-6" />}

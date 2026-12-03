@@ -12,7 +12,8 @@ export function BrowserFrame({ children, label, className }: { children: ReactNo
         <span className="size-2 rounded-full bg-line-strong" />
         <span className="size-2 rounded-full bg-line-strong" />
         <span className="size-2 rounded-full bg-line-strong" />
-        {label && <span className="ml-3 truncate font-mono text-[0.6875rem] text-muted">{label}</span>}
+        {/* Díszítő címsáv: CSS-tartalomként jelenik meg, így nem kerül a kattintható keret hozzáférhető nevébe. */}
+        {label && <span data-label={label} className="ml-3 truncate font-mono text-[0.6875rem] text-muted before:content-[attr(data-label)]" />}
       </div>
       {children}
     </div>

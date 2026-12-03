@@ -138,7 +138,8 @@ export default async function StudioProjectPage({ params }: Props) {
                 height={project.coverImage.height}
                 alt={project.coverImage.alt[locale]}
                 sizes="(min-width: 1320px) 1224px, 100vw"
-                priority
+                loading="eager"
+                fetchPriority="high"
                 className="h-auto w-full"
               />
             </div>
