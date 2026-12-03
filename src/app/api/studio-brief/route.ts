@@ -37,7 +37,7 @@ const text = (value: unknown, max = 300) => (typeof value === "string" ? value.t
 
 export async function POST(request: Request) {
   const user = process.env.GMAIL_USER?.trim();
-  const pass = process.env.GMAIL_APP_PASSWORD?.replace(/s+/g, "");
+  const pass = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "");
   if (!studioConfig.enabled || !user || !pass) {
     return NextResponse.json({ error: "unavailable" }, { status: 503 });
   }
