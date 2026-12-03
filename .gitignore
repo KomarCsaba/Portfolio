@@ -18,3 +18,6 @@ public/studio/__fixtures__/
 .next-fixtures/
 .next-disabled/
 .next-empty/
+
+.vercel
+.env*

@@ -175,6 +175,7 @@ test("függőben lévő kérés alatt zárolja az űrlapot, hiba után újrapró
   await page.goto("/hu/studio/contact");
   const description = page.locator('textarea[name="description"]');
   const submit = page.locator('button[type="submit"]');
+  await page.locator('input[name="email"]').fill("teszt@example.com");
   await description.fill("Első változat");
   await submit.click();
   try {
@@ -190,4 +191,19 @@ test("függőben lévő kérés alatt zárolja az űrlapot, hiba után újrapró
   await submit.click();
   await expect.poll(() => attempts).toBe(2);
   await expect(submit).toBeEnabled();
+});
+
+test("küldés e-mail-cím nélkül nem indul el, a hiba a mezőnél jelenik meg", async ({ page }) => {
+  let attempts = 0;
+  await page.route("**/api/test-brief", async (route) => {
+    attempts++;
+    await route.fulfill({ status: 200, body: "" });
+  });
+  await page.goto("/hu/studio/contact");
+  await page.locator('textarea[name="description"]').fill("Leírás e-mail nélkül");
+  await page.locator('button[type="submit"]').click();
+  await expect(page.getByText("Kérjük, adja meg az e-mail-címét, hogy válaszolni tudjunk.")).toBeVisible();
+  await expect(page.locator('input[name="email"]')).toHaveAttribute("aria-invalid", "true");
+  expect(attempts).toBe(0);
+  await expect(page.locator('input[name="homepage"]')).toHaveCount(1);
 });

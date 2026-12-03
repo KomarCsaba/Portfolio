@@ -5,7 +5,7 @@ import type { Developer } from "@/types/content";
  *
  * A technológiák a publikus repositoryk (StockFlow, LogScope) alapján szerepelnek.
  * TODO: bemutatkozás (bio), érdeklődési területek, tanulmányok, szakmai
- * tapasztalat, LinkedIn, e-mail, profilkép és önéletrajz kitöltése.
+ * tapasztalat, LinkedIn, profilkép és önéletrajz kitöltése.
  * Az üres mezők nem jelennek meg a nyilvános oldalon.
  */
 const csaba: Developer = {
@@ -26,6 +26,7 @@ const csaba: Developer = {
   education: [],
   experience: [],
   githubUrl: "https://github.com/KomarCsaba",
+  email: "komar.csaba05@gmail.com",
   order: 1,
 };
 

@@ -6,7 +6,7 @@ import type { Developer } from "@/types/content";
  * A technológiák és a bemutatkozás a Műszakiworld webshop backendjére épülnek
  * (https://github.com/Herrmylan/webshop).
  * TODO: részletes bemutatkozás (bio), érdeklődési területek, tanulmányok,
- * szakmai tapasztalat, LinkedIn, e-mail, profilkép és önéletrajz kitöltése.
+ * szakmai tapasztalat, LinkedIn, profilkép és önéletrajz kitöltése.
  * Az üres mezők nem jelennek meg a nyilvános oldalon.
  */
 const milan: Developer = {
@@ -27,6 +27,7 @@ const milan: Developer = {
   education: [],
   experience: [],
   githubUrl: "https://github.com/Herrmylan",
+  email: "herr.milan.boldi@gmail.com",
   order: 2,
 };
 

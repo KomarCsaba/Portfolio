@@ -433,6 +433,7 @@
       "reference": "Referenced work: {title}",
       "service": "Enquiry about: {title}",
       "invalidEmail": "Please enter a valid email address.",
+      "emailRequired": "Please enter your email address so we can reply.",
       "invalidUrl": "Please enter a full web address (e.g. https://example.com).",
       "summary": {
         "title": "Your project brief",
@@ -450,6 +451,7 @@
       "send": {
         "mailto": "Open in email app",
         "submit": "Send message",
+        "privacy": "Your message reaches us by email. We use the details you provide only to reply to your enquiry.",
         "sending": "Sending…",
         "success": "Thank you, your message has arrived. We'll be in touch soon.",
         "error": "The message could not be sent. Please try again, or copy the brief."

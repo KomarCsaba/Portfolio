@@ -433,6 +433,7 @@
       "reference": "Hivatkozott referencia: {title}",
       "service": "Érdeklődés a következő szolgáltatás iránt: {title}",
       "invalidEmail": "Kérjük, érvényes e-mail-címet adjon meg.",
+      "emailRequired": "Kérjük, adja meg az e-mail-címét, hogy válaszolni tudjunk.",
       "invalidUrl": "Kérjük, teljes webcímet adjon meg (pl. https://pelda.hu).",
       "summary": {
         "title": "Az összeállított projektleírás",
@@ -450,6 +451,7 @@
       "send": {
         "mailto": "Megnyitás levelezőprogramban",
         "submit": "Üzenet küldése",
+        "privacy": "Az üzenetet e-mailben kapjuk meg. A megadott adatokat csak a megkeresés megválaszolására használjuk.",
         "sending": "Küldés…",
         "success": "Köszönjük, az üzenet megérkezett. Hamarosan jelentkezünk.",
         "error": "Az üzenetet nem sikerült elküldeni. Kérjük, próbálja újra, vagy másolja ki a leírást."

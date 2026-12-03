@@ -93,6 +93,7 @@ function ContactForm({
   const t = useTranslations("studio.contact");
   const formId = useId();
   const sending = useRef(false);
+  const trap = useRef<HTMLInputElement>(null);
   const [state, setState] = useState<FormState>(empty);
   const [touched, setTouched] = useState<Partial<Record<keyof FormState, boolean>>>({});
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
@@ -104,7 +105,8 @@ function ContactForm({
   const service = services.find((s) => s.id === searchParams.get("service"));
 
   const errors = {
-    email: state.email && !emailPattern.test(state.email) ? t("invalidEmail") : undefined,
+    // Küldésnél az e-mail-cím kötelező, hogy válaszolni tudjunk.
+    email: state.email ? (emailPattern.test(state.email) ? undefined : t("invalidEmail")) : formEndpoint ? t("emailRequired") : undefined,
     website: state.website && !isUrl(state.website) ? t("invalidUrl") : undefined,
   };
 
@@ -156,7 +158,7 @@ function ContactForm({
       const response = await fetch(formEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ ...state, reference: reference?.slug, service: service?.id, summary }),
+        body: JSON.stringify({ ...state, reference: reference?.slug, service: service?.id, summary, homepage: trap.current?.value ?? "" }),
       });
       setSendStatus(response.ok ? "sent" : "error");
     } catch {
@@ -303,6 +305,11 @@ function ContactForm({
 
         {formEndpoint && (
           <div>
+            {/* Csapdamező robotok ellen: látogató nem látja és nem éri el billentyűzettel. */}
+            <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
+              <input ref={trap} type="text" name="homepage" tabIndex={-1} autoComplete="off" defaultValue="" />
+            </div>
+            <p className="mb-5 max-w-xl text-sm leading-relaxed text-muted">{t("send.privacy")}</p>
             <button type="submit" data-variant="solid" className="studio-button" disabled={sendStatus === "sending" || !summary}>
               {sendStatus === "sending" ? t("send.sending") : t("send.submit")}
             </button>

@@ -270,8 +270,10 @@ módosíthatók, a környezeti változók (build időben, pl. Vercelen) felülí
 | `STUDIO_SHOW_ON_HOME` | `true` | a „Két irány” belépő a fejlesztői főoldalon |
 | `STUDIO_INDEXABLE` | `true` | `false`: `noindex`, `robots.txt`-tiltás, kimarad a sitemapből |
 | `STUDIO_SERVICES_ENABLED` | `true` | a szolgáltatási oldal és a főoldali szolgáltatásblokk |
-| `STUDIO_CONTACT_EMAIL` | – | üzleti e-mail-cím (hiányában a `siteConfig.contactEmail`) |
-| `STUDIO_FORM_ENDPOINT` | – | űrlapkezelő HTTPS-végpontja (opcionális) |
+| `STUDIO_CONTACT_EMAIL` | mindkét fejlesztő címe | a mailto-gomb címzettjei, vesszővel elválasztva |
+| `STUDIO_FORM_ENDPOINT` | – | külső űrlapkezelő HTTPS-végpontja (opcionális) |
+| `GMAIL_USER` + `GMAIL_APP_PASSWORD` | – | megadásukkal az űrlap a saját `/api/studio-brief` végponton, Gmail SMTP-vel küld |
+| `STUDIO_MAIL_TO` | mindkét fejlesztő címe | az elküldött űrlapok címzettjei |
 
 A márkanév a `studioConfig.brand` objektumban állítható (`name`, `suffix`). A fejlesztői
 portfólió működése egyik beállítástól sem függ. Változás után új build és deploy kell.
@@ -341,12 +343,18 @@ projekttípus, igényelt funkciók, határidő, keretösszeg, üzenet. A kitölt
 böngészőben, helyben áll össze egy projektleírás, amely másolható – **adat nem kerül
 harmadik félhez**.
 
-- **Jelenleg (nincs beállítva semmi):** nincs „küldés” gomb és nincs sikerüzenet; az
-  oldal jelzi, hogy az online küldés még nem érhető el, és a leírás másolását kínálja.
-- `STUDIO_CONTACT_EMAIL` megadásakor megjelenik a „Megnyitás levelezőprogramban” gomb
-  (mailto, a látogató saját levelezőjében).
-- `STUDIO_FORM_ENDPOINT` megadásakor megjelenik az „Üzenet küldése” gomb, amely JSON-ként
-  POST-olja az adatokat a végpontra. Csak adatkezelési tájékoztató mellett kapcsold be.
+- **Mailto (alapértelmezés):** a „Megnyitás levelezőprogramban” gomb a látogató saját
+  levelezőjében nyitja meg a leírást, mindkét fejlesztőnek címezve (`STUDIO_CONTACT_EMAIL`).
+- **Küldés Gmaillel:** ha a Vercel-projektben be van állítva a `GMAIL_USER` és a
+  `GMAIL_APP_PASSWORD`, megjelenik az „Üzenet küldése” gomb. Az űrlap a saját
+  `/api/studio-brief` végpontra küld, amely Gmail SMTP-n keresztül mindkét fejlesztőnek
+  továbbítja a levelet (válaszcím: a látogató e-mail-címe). Ilyenkor az e-mail-cím kötelező.
+  Védelem: rejtett csapdamező, IP-nkénti korlát (5 küldés / 10 perc), csak saját origin.
+  - Beállítás: Google-fiók → Biztonság → kétlépcsős azonosítás, majd *Alkalmazásjelszavak* →
+    új jelszó. Vercel → Settings → Environment Variables (Production): `GMAIL_USER` = a Gmail-cím,
+    `GMAIL_APP_PASSWORD` = az alkalmazásjelszó (Sensitive). Utána új deploy kell.
+  - Visszavonás: az alkalmazásjelszó a Google-fiókban bármikor törölhető.
+- `STUDIO_FORM_ENDPOINT` megadásakor külső űrlapkezelő is használható; ez felülírja a Gmailt.
 
 ### Lokalizáció
 
@@ -441,5 +449,5 @@ A nyilvános oldalon nem jelennek meg üres mezők, de a teljes profilhoz ezek k
 - **Közös e-mail-cím:** `contactEmail` a `src/config/site.ts` fájlban.
 - **További Web Studio-referenciák** (lásd
   [Új referencia hozzáadása](#új-referencia-hozzáadása)).
-- **Web Studio üzleti elérhetősége:** `STUDIO_CONTACT_EMAIL` és – ha lesz űrlapkezelő –
-  `STUDIO_FORM_ENDPOINT` (lásd [Kapcsolatfelvétel](#kapcsolatfelvétel)).
+- **Web Studio online küldése:** a `GMAIL_USER` és `GMAIL_APP_PASSWORD` beállítása a Vercelen
+  (lásd [Kapcsolatfelvétel](#kapcsolatfelvétel)).

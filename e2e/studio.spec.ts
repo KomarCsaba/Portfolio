@@ -188,12 +188,12 @@ test("szolgáltatási oldal: hat szolgáltatás, igények és funkciók, kapcsol
   await expect(page.getByText("Érdeklődés a következő szolgáltatás iránt: Webshopfejlesztés")).toBeVisible();
 });
 
-test("kapcsolatfelvétel konfiguráció nélkül: nincs küldés gomb, a leírás helyben áll össze és másolható", async ({ page, context }) => {
+test("kapcsolatfelvétel: a leírás helyben áll össze, másolható, és levélként mindkét fejlesztőnek megy", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/hu/studio/contact");
   await expect(page.getByRole("button", { name: "Üzenet küldése" })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Megnyitás levelezőprogramban" })).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: "Az online üzenetküldés még nem érhető el" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Az online üzenetküldés még nem érhető el" })).toHaveCount(0);
   const copy = page.getByRole("button", { name: "Leírás másolása" });
   await expect(copy).toBeDisabled();
 
@@ -212,6 +212,8 @@ test("kapcsolatfelvétel konfiguráció nélkül: nincs küldés gomb, a leírá
   await copy.click();
   await expect(page.getByText("A leírás a vágólapra került.")).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("Teszt Kft.");
+  const mailto = page.getByRole("link", { name: "Megnyitás levelezőprogramban" });
+  await expect(mailto).toHaveAttribute("href", /^mailto:komar\.csaba05@gmail\.com,herr\.milan\.boldi@gmail\.com\?subject=.*Teszt%20Kft\./);
 });
 
 test("ismeretlen referencia-azonosító nem előválaszt semmit", async ({ page }) => {
@@ -298,4 +300,11 @@ test("nyelvváltáskor megmarad a referencia és a szolgáltatás", async ({ pag
   await switcher.click();
   await expect(page).toHaveURL("/en/studio/contact" + query);
   await expect(page.getByTestId("studio-brief")).toContainText("NOIR");
+});
+
+test("küldési végpont Gmail-beállítás nélkül nem küld (503)", async ({ request }) => {
+  const response = await request.post("/api/studio-brief", {
+    data: { email: "teszt@example.com", summary: "Teszt" },
+  });
+  expect(response.status()).toBe(503);
 });
