@@ -17,7 +17,10 @@ export const runtime = "nodejs";
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const maxField = 4000;
 
-// Egyszerű, példányonkénti korlát: IP-nként 5 küldés 10 percen belül.
+// IP-nként 5 küldés 10 percen belül. A számláló a függvénypéldány memóriájában van: Vercelen
+// több példány is futhat, és újraindításkor nullázódik, ezért ez csak elsődleges fék, nem
+// globális garancia. Erősebb védelemhez a Vercel Firewall rate-limit szabálya ajánlott
+// (Dashboard → Firewall → Rate Limiting, útvonal: /api/studio-brief).
 const windowMs = 10 * 60 * 1000;
 const maxPerWindow = 5;
 const hits = new Map<string, number[]>();
@@ -33,6 +36,17 @@ function limited(ip: string): boolean {
   return recent.length > maxPerWindow;
 }
 
+function sameOrigin(request: Request): boolean {
+  const origin = request.headers.get("origin");
+  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
+  if (!origin || !host) return false;
+  try {
+    return new URL(origin).host === host;
+  } catch {
+    return false;
+  }
+}
+
 const text = (value: unknown, max = 300) => (typeof value === "string" ? value.trim().slice(0, max) : "");
 
 export async function POST(request: Request) {
@@ -42,10 +56,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "unavailable" }, { status: 503 });
   }
 
-  // Csak a saját oldalról érkező kérés fogadható el.
-  const origin = request.headers.get("origin");
-  const host = request.headers.get("host");
-  if (origin && host && new URL(origin).host !== host) {
+  // Csak a saját oldalról érkező kérés fogadható el. A böngészők POST-kérésnél mindig
+  // küldenek Origin fejlécet, így a hiányzó vagy érvénytelen fejléc is elutasítást kap.
+  if (!sameOrigin(request)) {
     return NextResponse.json({ error: "forbidden" }, { status: 403 });
   }
 
@@ -54,12 +67,17 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "rate_limited" }, { status: 429 });
   }
 
-  let body: Record<string, unknown>;
+  let parsed: unknown;
   try {
-    body = await request.json();
+    parsed = await request.json();
   } catch {
     return NextResponse.json({ error: "invalid" }, { status: 400 });
   }
+  // Csak JSON-objektum fogadható el (null, tömb vagy egyszerű érték nem).
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    return NextResponse.json({ error: "invalid" }, { status: 400 });
+  }
+  const body = parsed as Record<string, unknown>;
 
   // Csapdamező: ember nem tölti ki. Robotnak sikert jelzünk, de nem küldünk semmit.
   if (text(body.homepage)) {

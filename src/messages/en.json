@@ -401,6 +401,7 @@
       "eyebrow": "Contact",
       "title": "Tell us about your project",
       "lead": "The questions below help put together a first project brief. No field is mandatory, but more detail allows a more precise answer.",
+      "leadSend": "The questions below help put together a first project brief. Only your email address is required so we can reply, but more detail allows a more precise answer.",
       "fieldsets": {
         "business": "Your business",
         "project": "The project",
@@ -418,6 +419,7 @@
         "description": "Short project description",
         "name": "Contact name",
         "email": "Email address",
+        "emailRequired": "Email address (required)",
         "phone": "Phone number (optional)"
       },
       "featureOptions": {
@@ -438,6 +440,7 @@
       "summary": {
         "title": "Your project brief",
         "lead": "The brief is assembled in this browser – it is not sent or stored anywhere.",
+        "leadSend": "The brief is assembled in this browser. It only reaches us by email when you press “Send message”; until then it is not sent or stored anywhere.",
         "copy": "Copy brief",
         "copied": "The brief has been copied to the clipboard.",
         "copyFailed": "Copying failed – please select and copy the text manually.",

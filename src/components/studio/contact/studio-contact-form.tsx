@@ -278,13 +278,14 @@ function ContactForm({
           </label>
           <div className="grid gap-6 sm:grid-cols-2">
             <label className={label}>
-              {t("fields.email")}
+              {t(formEndpoint ? "fields.emailRequired" : "fields.email")}
               <input
                 className={field}
                 name="email"
                 type="email"
                 autoComplete="email"
                 value={state.email}
+                aria-required={formEndpoint ? true : undefined}
                 aria-invalid={Boolean(touched.email && errors.email)}
                 aria-describedby={touched.email && errors.email ? `${formId}-email-error` : undefined}
                 onBlur={() => setTouched((v) => ({ ...v, email: true }))}
@@ -326,7 +327,7 @@ function ContactForm({
           <h2 id={`${formId}-summary`} className="studio-display text-3xl text-fg">
             {t("summary.title")}
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-muted">{t("summary.lead")}</p>
+          <p className="mt-3 text-sm leading-relaxed text-muted">{t(formEndpoint ? "summary.leadSend" : "summary.lead")}</p>
           <pre
             data-testid="studio-brief"
             className="mt-6 max-h-[28rem] min-h-40 overflow-auto border border-line bg-surface p-5 font-mono text-[0.8125rem] leading-relaxed whitespace-pre-wrap text-fg"

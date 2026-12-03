@@ -401,6 +401,7 @@
       "eyebrow": "Kapcsolatfelvétel",
       "title": "Meséljen a projektjéről",
       "lead": "Az alábbi kérdések segítenek összeállítani a projekt első leírását. Egyik mező sem kötelező, a több információ azonban pontosabb választ tesz lehetővé.",
+      "leadSend": "Az alábbi kérdések segítenek összeállítani a projekt első leírását. Csak az e-mail-cím kötelező, hogy válaszolni tudjunk; a több információ azonban pontosabb választ tesz lehetővé.",
       "fieldsets": {
         "business": "A vállalkozás",
         "project": "A projekt",
@@ -418,6 +419,7 @@
         "description": "A projekt rövid leírása",
         "name": "Kapcsolattartó neve",
         "email": "E-mail-cím",
+        "emailRequired": "E-mail-cím (kötelező)",
         "phone": "Telefonszám (opcionális)"
       },
       "featureOptions": {
@@ -438,6 +440,7 @@
       "summary": {
         "title": "Az összeállított projektleírás",
         "lead": "A leírás ebben a böngészőben készül – nem kerül elküldésre és nem tárolódik sehol.",
+        "leadSend": "A leírás ebben a böngészőben készül. Csak az „Üzenet küldése” gombbal jut el hozzánk e-mailben; addig nem kerül elküldésre és nem tárolódik sehol.",
         "copy": "Leírás másolása",
         "copied": "A leírás a vágólapra került.",
         "copyFailed": "A másolás nem sikerült – jelölje ki és másolja a szöveget kézzel.",

@@ -31,8 +31,9 @@ A Web Studio leírása: [Web Studio](#web-studio).
 | Tesztelés | Playwright, axe-core |
 | CI | GitHub Actions |
 
-Nincs adatbázis, backend vagy autentikáció; minden oldal build időben statikusan
-generálódik.
+Nincs adatbázis vagy autentikáció; az oldalak build időben statikusan generálódnak.
+Az egyetlen szerveroldali végpont a Studio-kapcsolatűrlap küldése (`/api/studio-brief`),
+amely csak beállított Gmail-hozzáféréssel kapcsol be.
 
 ## Helyi indítás
 
@@ -340,8 +341,10 @@ alapján jelennek meg.
 
 A `/studio/contact` űrlap mezői: név, vállalkozás, e-mail, telefon, meglévő weboldal,
 projekttípus, igényelt funkciók, határidő, keretösszeg, üzenet. A kitöltött adatokból a
-böngészőben, helyben áll össze egy projektleírás, amely másolható – **adat nem kerül
-harmadik félhez**.
+böngészőben, helyben áll össze egy projektleírás, amely másolható. Az oldal magától
+nem küld és nem tárol adatot: a leírás csak akkor hagyja el a böngészőt, ha a látogató
+a levelezőprogramjában elküldi, vagy (bekapcsolt Gmail-küldésnél) az „Üzenet küldése”
+gombot választja. Ilyenkor a levél a Gmailen keresztül a fejlesztők postafiókjába érkezik.
 
 - **Mailto (alapértelmezés):** a „Megnyitás levelezőprogramban” gomb a látogató saját
   levelezőjében nyitja meg a leírást, mindkét fejlesztőnek címezve (`STUDIO_CONTACT_EMAIL`).
@@ -349,7 +352,12 @@ harmadik félhez**.
   `GMAIL_APP_PASSWORD`, megjelenik az „Üzenet küldése” gomb. Az űrlap a saját
   `/api/studio-brief` végpontra küld, amely Gmail SMTP-n keresztül mindkét fejlesztőnek
   továbbítja a levelet (válaszcím: a látogató e-mail-címe). Ilyenkor az e-mail-cím kötelező.
-  Védelem: rejtett csapdamező, IP-nkénti korlát (5 küldés / 10 perc), csak saját origin.
+  Védelem: rejtett csapdamező, kötelező saját `Origin`, csak JSON-objektum, és IP-nkénti korlát
+  (5 küldés / 10 perc). A korlát a függvénypéldány memóriájában számol, ezért Vercelen nem
+  globális; erősebb védelemhez állíts be Vercel Firewall rate-limit szabályt a
+  `/api/studio-brief` útvonalra.
+  - Bekapcsolt küldésnél az oldal bevezetője, az e-mail mező felirata és az összesítő
+    szövege is jelzi, hogy az e-mail-cím kötelező és a leírás elküldhető.
   - Beállítás: Google-fiók → Biztonság → kétlépcsős azonosítás, majd *Alkalmazásjelszavak* →
     új jelszó. Vercel → Settings → Environment Variables (Production): `GMAIL_USER` = a Gmail-cím,
     `GMAIL_APP_PASSWORD` = az alkalmazásjelszó (Sensitive). Utána új deploy kell.
@@ -375,8 +383,9 @@ esetén a teljes Studio `noindex`.
 1. Töltsd fel a repositoryt GitHubra.
 2. A Vercelen: **Add New → Project**, majd válaszd ki a repositoryt. A Next.js
    beállításokat a Vercel automatikusan felismeri; build parancs: `npm run build`.
-3. Állítsd be a környezeti változót: `NEXT_PUBLIC_SITE_URL=https://<domain>`
-   (canonical, hreflang, sitemap és Open Graph ezt használja). A Web Studio
+3. Saját domainnél állítsd be: `NEXT_PUBLIC_SITE_URL=https://<domain>` (canonical,
+   hreflang, sitemap és Open Graph ezt használja). Hiányában a Vercel production-domainje
+   (`NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL`) az alapértelmezés. A Web Studio
    beállításai (`STUDIO_*`, lásd [Publikálási beállítások](#publikálási-beállítások))
    szintén itt adhatók meg; ha nincsenek megadva, a `src/config/studio.ts`
    alapértékei érvényesek.
@@ -439,14 +448,15 @@ lefuttatja a típusellenőrzést, a lintet, a buildet és a Playwright-teszteket
 
 A nyilvános oldalon nem jelennek meg üres mezők, de a teljes profilhoz ezek kellenek:
 
-- **Milán:** teljes név, bemutatkozás, technológiák, GitHub, LinkedIn, tanulmányok,
-  tapasztalat, profilkép, önéletrajz (`src/content/developers/milan.ts`).
+- **Milán:** részletes bemutatkozás, érdeklődési területek, tanulmányok, tapasztalat,
+  LinkedIn, profilkép, önéletrajz (`src/content/developers/milan.ts`).
 - **Csaba:** részletes bemutatkozás, érdeklődési területek, tanulmányok, tapasztalat,
-  LinkedIn, e-mail, profilkép, önéletrajz (`src/content/developers/csaba.ts`).
+  LinkedIn, profilkép, önéletrajz (`src/content/developers/csaba.ts`).
 - **Műszakiworld:** technológiák, közreműködők, elkészült funkciók, nyilvánosan
   megosztható képernyőképek (`src/content/projects/muszakiworld.ts`).
 - **Hozzájárulások:** a StockFlow és a LogScope `contributions` mezője.
-- **Közös e-mail-cím:** `contactEmail` a `src/config/site.ts` fájlban.
+- **Közös e-mail-cím** (opcionális): `contactEmail` a `src/config/site.ts` fájlban; amíg
+  nincs, a fejlesztők saját címei szerepelnek.
 - **További Web Studio-referenciák** (lásd
   [Új referencia hozzáadása](#új-referencia-hozzáadása)).
 - **Web Studio online küldése:** a `GMAIL_USER` és `GMAIL_APP_PASSWORD` beállítása a Vercelen

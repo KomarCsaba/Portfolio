@@ -200,6 +200,11 @@ test("küldés e-mail-cím nélkül nem indul el, a hiba a mezőnél jelenik meg
     await route.fulfill({ status: 200, body: "" });
   });
   await page.goto("/hu/studio/contact");
+  // Bekapcsolt küldésnél a szövegek nem állítják, hogy minden mező opcionális, vagy hogy semmi sem kerül elküldésre.
+  await expect(page.getByText("Csak az e-mail-cím kötelező", { exact: false })).toBeVisible();
+  await expect(page.getByText("Egyik mező sem kötelező", { exact: false })).toHaveCount(0);
+  await expect(page.getByText("Csak az „Üzenet küldése” gombbal jut el hozzánk", { exact: false })).toBeVisible();
+  await expect(page.getByLabel("E-mail-cím (kötelező)")).toHaveAttribute("aria-required", "true");
   await page.locator('textarea[name="description"]').fill("Leírás e-mail nélkül");
   await page.locator('button[type="submit"]').click();
   await expect(page.getByText("Kérjük, adja meg az e-mail-címét, hogy válaszolni tudjunk.")).toBeVisible();
