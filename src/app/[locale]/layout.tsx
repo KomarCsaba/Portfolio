@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Geist, Geist_Mono } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { siteConfig } from "@/config/site";
@@ -70,6 +71,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider messages={clientMessages}>{children}</NextIntlClientProvider>
         {/* Vercel Web Analytics (csak Vercelen gyűjt adatot, helyben nem küld semmit). */}
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
